@@ -5,9 +5,9 @@ Este arquivo organiza as **20 issues** em cinco sprints semanais. Referência: *
 ## Equipe e responsabilidades
 
 - **Victor Menezes do Vale (`@ovictorvale`):** MainMenu, CampusMap, desbloqueio, salvamento e documentação.
-- **Pedro Lucas Dias Freitas (`@pedro-lucas-dias-freitas`):** RecipePreview, dados de receitas, temporizador, textos em inglês e acessibilidade. Aguardando acesso ao repositório.
+- **Pedro Lucas Dias Freitas (`@pedro-lucas-dias-freitas`):** RecipePreview, dados de receitas, temporizador, textos em inglês e acessibilidade. Issues atribuídas.
 - **Felipe Figueiredo Chaves Barbosa (`@Felip0za`):** CollectionLevel, Narak, geração de itens, colisões e testes de coleta. Issues atribuídas.
-- **Tiago Pascoal Vieira (`@Tiagonizer`):** GameState, ResultScreen, Accuracy, pause, credits e QA/export. Aguardando acesso ao repositório.
+- **Tiago Pascoal Vieira (`@Tiagonizer`):** GameState, ResultScreen, Accuracy, pause, credits e QA/export. Issues atribuídas.
 
 ## Distribuição semanal
 
@@ -65,5 +65,4 @@ Este arquivo organiza as **20 issues** em cinco sprints semanais. Referência: *
 
 ## Acesso da equipe (verificado em 28/10/2026)
 
-- Victor e Felipe têm acesso ao repositório e suas issues estão atribuídas.
-- Pedro e Tiago precisam ser adicionados como colaboradores em **Settings → Collaborators and teams → Add people**, aceitar os convites e então receber as issues formalmente.
+- Todos os quatro integrantes têm acesso ao repositório, e as 20 issues estão atribuídas aos respectivos responsáveis.
