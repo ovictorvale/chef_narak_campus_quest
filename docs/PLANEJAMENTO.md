@@ -5,9 +5,9 @@ Este arquivo organiza as **20 issues** em cinco sprints semanais. Referência: *
 ## Equipe e responsabilidades
 
 - **Victor Menezes do Vale (`@ovictorvale`):** MainMenu, CampusMap, desbloqueio, salvamento e documentação.
-- **Pedro Lucas Dias Freitas:** RecipePreview, dados de receitas, temporizador, textos em inglês e acessibilidade. GitHub a confirmar.
-- **Felipe Figueiredo Chaves Barbosa:** CollectionLevel, Narak, geração de itens, colisões e testes de coleta. GitHub a confirmar.
-- **Tiago Pascoal Vieira:** GameState, ResultScreen, Accuracy, pause, credits e QA/export. GitHub a confirmar.
+- **Pedro Lucas Dias Freitas (`@pedro-lucas-dias-freitas`):** RecipePreview, dados de receitas, temporizador, textos em inglês e acessibilidade. Aguardando acesso ao repositório.
+- **Felipe Figueiredo Chaves Barbosa (`@Felip0za`):** CollectionLevel, Narak, geração de itens, colisões e testes de coleta. Issues atribuídas.
+- **Tiago Pascoal Vieira (`@Tiagonizer`):** GameState, ResultScreen, Accuracy, pause, credits e QA/export. Aguardando acesso ao repositório.
 
 ## Distribuição semanal
 
@@ -62,3 +62,8 @@ Este arquivo organiza as **20 issues** em cinco sprints semanais. Referência: *
 
 - [Issues por sprint](https://github.com/ovictorvale/chef_narak_campus_quest/issues)
 - [Branch develop](https://github.com/ovictorvale/chef_narak_campus_quest/tree/develop)
+
+## Acesso da equipe (verificado em 28/10/2026)
+
+- Victor e Felipe têm acesso ao repositório e suas issues estão atribuídas.
+- Pedro e Tiago precisam ser adicionados como colaboradores em **Settings → Collaborators and teams → Add people**, aceitar os convites e então receber as issues formalmente.
