@@ -1,0 +1,202 @@
+{
+  "onion": {
+    "region": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "id": "onion",
+    "english_label": "Onion"
+  },
+  "tomato": {
+    "region": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "id": "tomato",
+    "english_label": "Tomato"
+  },
+  "egg": {
+    "region": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "id": "egg",
+    "english_label": "Egg"
+  },
+  "carrot": {
+    "region": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "id": "carrot",
+    "english_label": "Carrot"
+  },
+  "cheese": {
+    "region": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "id": "cheese",
+    "english_label": "Cheese"
+  },
+  "bread": {
+    "region": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "id": "bread",
+    "english_label": "Bread"
+  },
+  "milk": {
+    "region": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "id": "milk",
+    "english_label": "Milk"
+  },
+  "chicken": {
+    "region": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "id": "chicken",
+    "english_label": "Chicken"
+  },
+  "potato": {
+    "region": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "id": "potato",
+    "english_label": "Potato"
+  },
+  "rice": {
+    "region": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "id": "rice",
+    "english_label": "Rice"
+  },
+  "lettuce": {
+    "region": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "id": "lettuce",
+    "english_label": "Lettuce"
+  },
+  "cucumber": {
+    "region": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "id": "cucumber",
+    "english_label": "Cucumber"
+  },
+  "corn": {
+    "region": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "id": "corn",
+    "english_label": "Corn"
+  },
+  "beans": {
+    "region": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "id": "beans",
+    "english_label": "Beans"
+  },
+  "apple": {
+    "region": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "id": "apple",
+    "english_label": "Apple"
+  },
+  "flour": {
+    "region": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "id": "flour",
+    "english_label": "Flour"
+  },
+  "butter": {
+    "region": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "id": "butter",
+    "english_label": "Butter"
+  },
+  "sugar": {
+    "region": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "id": "sugar",
+    "english_label": "Sugar"
+  },
+  "strawberry": {
+    "region": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "id": "strawberry",
+    "english_label": "Strawberry"
+  },
+  "chocolate": {
+    "region": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "id": "chocolate",
+    "english_label": "Chocolate"
+  }
+}
