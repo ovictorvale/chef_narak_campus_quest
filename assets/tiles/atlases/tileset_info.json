@@ -1,0 +1,9 @@
+{
+  "tile_size": [
+    64,
+    64
+  ],
+  "columns": 4,
+  "rows": 4,
+  "status": "modular procedural base compatible with Godot; tile detail less refined than concept scene backgrounds"
+}
