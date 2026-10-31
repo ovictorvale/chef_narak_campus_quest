@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dm7sfwxll3r5y"]
+
+[ext_resource type="Texture2D" uid="uid://db5c3lf01g3fq" path="res://assets/backgrounds/menu_1280x720.png" id="1_axelx"]
+[ext_resource type="Script" uid="uid://cbjopaxhqkgx" path="res://scripts/main_menu/main_menu.gd" id="1_ifx2v"]
+[ext_resource type="Texture2D" uid="uid://dfwcjpmxbuiw1" path="res://assets/ui/logo/chef_narak_logo.png" id="2_xr86y"]
+[ext_resource type="Texture2D" uid="uid://cw4i5tssm4pu5" path="res://assets/ui/panels/wood_700x430.png" id="3_xr86y"]
+[ext_resource type="Texture2D" uid="uid://20ldf5etrlaf" path="res://assets/ui/buttons/green_normal.png" id="4_oitky"]
+[ext_resource type="Texture2D" uid="uid://en62uqic8qpt" path="res://assets/ui/buttons/green_pressed.png" id="5_wckin"]
+[ext_resource type="Texture2D" uid="uid://8hscepwl71jm" path="res://assets/ui/buttons/green_hover.png" id="6_arvcj"]
+[ext_resource type="Texture2D" uid="uid://dkrylm7vm8gqn" path="res://assets/ui/buttons/blue_normal.png" id="7_6k0m2"]
+[ext_resource type="Texture2D" uid="uid://2ri24uv07gki" path="res://assets/ui/buttons/blue_pressed.png" id="8_qq55g"]
+[ext_resource type="Texture2D" uid="uid://c7os2rt3ab4tc" path="res://assets/ui/buttons/blue_hover.png" id="9_pkvjm"]
+[ext_resource type="Texture2D" uid="uid://bx27st32hfebo" path="res://assets/ui/buttons/brown_normal.png" id="10_2c0k1"]
+[ext_resource type="Texture2D" uid="uid://bpvpf6wsx1wcr" path="res://assets/ui/buttons/brown_pressed.png" id="11_ifx2v"]
+[ext_resource type="Texture2D" uid="uid://dvwe26p8yqoq2" path="res://assets/ui/buttons/brown_hover.png" id="12_4ei73"]
+[ext_resource type="Texture2D" uid="uid://cd7ur36vjeoo0" path="res://assets/ui/buttons/red_normal.png" id="13_bo2hs"]
+[ext_resource type="Texture2D" uid="uid://h0jc3tk1mela" path="res://assets/ui/buttons/red_pressed.png" id="14_ebnwy"]
+[ext_resource type="Texture2D" uid="uid://ujr75isic06k" path="res://assets/ui/buttons/red_hover.png" id="15_d7vcc"]
+
+[node name="MainMenu" type="Control" unique_id=630973030]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ifx2v")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1752843008]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_axelx")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Logo" type="TextureRect" parent="." unique_id=370392127]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 25.0
+offset_right = 280.0
+offset_bottom = 183.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_xr86y")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuPanel" type="TextureRect" parent="." unique_id=90515828]
+layout_mode = 0
+offset_left = 725.0
+offset_top = 300.0
+offset_right = 1195.0
+offset_bottom = 620.0
+scale = Vector2(1.018, 1)
+mouse_filter = 2
+texture = ExtResource("3_xr86y")
+expand_mode = 1
+
+[node name="Buttons" type="VBoxContainer" parent="MenuPanel" unique_id=1359289391]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 13.0
+offset_right = 435.0
+offset_bottom = 299.0
+theme_override_constants/separation = 6
+
+[node name="NewGameButton" type="TextureButton" parent="MenuPanel/Buttons" unique_id=2069970317]
+custom_minimum_size = Vector2(265, 54)
+layout_mode = 2
+texture_normal = ExtResource("4_oitky")
+texture_pressed = ExtResource("5_wckin")
+texture_hover = ExtResource("6_arvcj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/Buttons/NewGameButton" unique_id=326383923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "New Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadGameButton" type="TextureButton" parent="MenuPanel/Buttons" unique_id=1707917479]
+custom_minimum_size = Vector2(265, 54)
+layout_mode = 2
+texture_normal = ExtResource("7_6k0m2")
+texture_pressed = ExtResource("8_qq55g")
+texture_hover = ExtResource("9_pkvjm")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/Buttons/LoadGameButton" unique_id=1554667363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Load Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsButton" type="TextureButton" parent="MenuPanel/Buttons" unique_id=1714807902]
+custom_minimum_size = Vector2(265, 54)
+layout_mode = 2
+texture_normal = ExtResource("10_2c0k1")
+texture_pressed = ExtResource("11_ifx2v")
+texture_hover = ExtResource("12_4ei73")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/Buttons/OptionsButton" unique_id=150674852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsButton" type="TextureButton" parent="MenuPanel/Buttons" unique_id=366226482]
+custom_minimum_size = Vector2(265, 54)
+layout_mode = 2
+texture_normal = ExtResource("7_6k0m2")
+texture_pressed = ExtResource("8_qq55g")
+texture_hover = ExtResource("9_pkvjm")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/Buttons/CreditsButton" unique_id=711856247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="MenuPanel/Buttons" unique_id=1346628589]
+custom_minimum_size = Vector2(265, 54)
+layout_mode = 2
+texture_normal = ExtResource("13_bo2hs")
+texture_pressed = ExtResource("14_ebnwy")
+texture_hover = ExtResource("15_d7vcc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/Buttons/ExitButton" unique_id=1288022893]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoDialog" type="AcceptDialog" parent="." unique_id=271788076]
+
+[connection signal="pressed" from="MenuPanel/Buttons/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MenuPanel/Buttons/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="MenuPanel/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MenuPanel/Buttons/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MenuPanel/Buttons/ExitButton" to="." method="_on_exit_button_pressed"]
