@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://tt7iupaud6vg"]
+
+[ext_resource type="Script" uid="uid://brwvvx52j40bs" path="res://scripts/campus_map/campus_map.gd" id="1_5ky36"]
+
+[node name="CampusMap" type="Control" unique_id=1162271955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ky36")
+
+[node name="Background" type="ColorRect" parent="." unique_id=420544093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09019608, 0.19607843, 0.2901961, 1)
+
+[node name="MenuContent" type="CenterContainer" parent="." unique_id=226402456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="MenuContent" unique_id=66303923]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Campus Map" type="Label" parent="MenuContent/Content" unique_id=1307969052]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Campus Map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuContent/Content" unique_id=1691932705]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sprint 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="MenuContent/Content" unique_id=859686433]
+layout_mode = 2
+text = "Back to Menu"
+
+[connection signal="pressed" from="MenuContent/Content/BackButton" to="." method="_on_back_button_pressed"]
