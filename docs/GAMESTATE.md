@@ -20,7 +20,8 @@ Referência: GDD v1.4. Issue #4 (Sprint 1).
 | Função | Quem usa | O que faz |
 |---|---|---|
 | `start_level(level_id, targets)` | RecipePreview | define a fase e a receita e zera os contadores |
-| `register_collection(ingredient_id) -> bool` | CollectionLevel | registra uma coleta; retorna `true` se foi acerto único |
+| `register_collection(ingredient_id) -> bool` | CollisionLevel | registra uma coleta; retorna `true` se foi acerto único. Depois da 5ª coleta, ignora chamadas extras (e emite um aviso) |
+| `is_collection_full() -> bool` | CollectionLevel | `true` quando as 5 vagas foram usadas; use para encerrar a fase |
 | `get_accuracy_percent() -> int` | ResultScreen | acertos únicos / 5 × 100 (provisório, refinado na #8) |
 | `is_approved() -> bool` | ResultScreen | `true` se Accuracy ≥ 70% (provisório, refinado na #8) |
 | `load_preview_data(success)` | ResultScreen | dados de teste para rodar a cena sozinha |
@@ -45,7 +46,7 @@ var hit: bool = GameState.register_collection(item_id)
 
 # CampusMap (Victor): ler as fases liberadas
 if "bloco_t" in GameState.unlocked_levels:
-    pass
+	pass
 ```
 
 Quem desbloqueia a próxima fase (alterar `unlocked_levels`) é o fluxo de desbloqueio do Victor; o GameState só guarda a lista.

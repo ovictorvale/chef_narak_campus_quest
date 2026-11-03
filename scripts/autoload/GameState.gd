@@ -28,7 +28,12 @@ func start_level(level_id: String, targets: Array) -> void:
 
 ## Registra uma coleta. Cada coleta consome uma vaga, acertando ou errando.
 ## Retorna true se foi acerto único.
+## Registra uma coleta. Cada coleta consome uma vaga, acertando ou errando.
+## Retorna true se foi acerto único. Com as vagas esgotadas, ignora a coleta.
 func register_collection(ingredient_id: String) -> bool:
+	if is_collection_full():
+		push_warning("GameState: as %d vagas da fase já foram usadas." % SLOTS)
+		return false
 	var is_hit := ingredient_id in recipe_ids and ingredient_id not in collected_ids
 	collected_ids.append(ingredient_id)
 	if is_hit:
@@ -38,6 +43,11 @@ func register_collection(ingredient_id: String) -> bool:
 		wrong_count += 1
 		score += POINTS_PER_MISS
 	return is_hit
+
+
+## true quando as 5 vagas já foram usadas.
+func is_collection_full() -> bool:
+	return collected_ids.size() >= SLOTS
 
 
 ## PROVISÓRIO: a Sprint 2 (#8) refina o cálculo de Accuracy.
