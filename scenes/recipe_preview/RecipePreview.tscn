@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgxasg08s0lu1" path="res://assets/backgrounds/bloco_m_1280x720.png" id="1_85l6m"]
 [ext_resource type="Texture2D" uid="uid://cojw4cdd3hixg" path="res://assets/ingredients/cards/apple.png" id="1_i6j38"]
+[ext_resource type="Script" uid="uid://b2s4adrc0arft" path="res://scripts/recipe_preview/recipe_preview.gd" id="1_jdbm8"]
 [ext_resource type="Texture2D" uid="uid://clxi5dvx3s16j" path="res://assets/ingredients/cards/beans.png" id="2_85l6m"]
 [ext_resource type="Texture2D" uid="uid://h6binhj3n2gq" path="res://assets/ingredients/cards/bread.png" id="3_jdbm8"]
 [ext_resource type="Texture2D" uid="uid://cww6iv76v6avu" path="res://assets/ingredients/cards/butter.png" id="4_sxwlk"]
@@ -14,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jdbm8")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=451389822]
 layout_mode = 0
@@ -122,3 +124,7 @@ stretch_mode = 5
 layout_mode = 2
 text = "Carrot"
 horizontal_alignment = 1
+
+[node name="CountdownTimer" type="Timer" parent="." unique_id=1320069855]
+wait_time = 10.0
+autostart = true
