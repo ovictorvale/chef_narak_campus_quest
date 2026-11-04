@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://do0htyjijb3uk"]
+
+[ext_resource type="Texture2D" uid="uid://dgxasg08s0lu1" path="res://assets/backgrounds/bloco_m_1280x720.png" id="1_85l6m"]
+[ext_resource type="Texture2D" uid="uid://cojw4cdd3hixg" path="res://assets/ingredients/cards/apple.png" id="1_i6j38"]
+[ext_resource type="Texture2D" uid="uid://clxi5dvx3s16j" path="res://assets/ingredients/cards/beans.png" id="2_85l6m"]
+[ext_resource type="Texture2D" uid="uid://h6binhj3n2gq" path="res://assets/ingredients/cards/bread.png" id="3_jdbm8"]
+[ext_resource type="Texture2D" uid="uid://cww6iv76v6avu" path="res://assets/ingredients/cards/butter.png" id="4_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://6irwqt3p27mf" path="res://assets/ingredients/cards/carrot.png" id="5_upyca"]
+
+[node name="RecipePreview" type="Control" unique_id=1762217689]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=451389822]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_85l6m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=748492120]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimerLabel" type="Label" parent="VBoxContainer" unique_id=690545764]
+layout_mode = 2
+text = "Tempo: 10s"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="VBoxContainer" unique_id=1900436993]
+layout_mode = 2
+text = "Mensagem da Ema"
+horizontal_alignment = 1
+
+[node name="IngredientsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=452879790]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card1" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=465847812]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card1" unique_id=1124245286]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_i6j38")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card1" unique_id=734990518]
+layout_mode = 2
+text = "Apple"
+horizontal_alignment = 1
+
+[node name="Card2" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=1568142740]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card2" unique_id=974823261]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_85l6m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card2" unique_id=1744785620]
+layout_mode = 2
+text = "Beans"
+horizontal_alignment = 1
+
+[node name="Card3" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=127061756]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card3" unique_id=290988647]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_jdbm8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card3" unique_id=1996959038]
+layout_mode = 2
+text = "Bread"
+horizontal_alignment = 1
+
+[node name="Card4" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=2141155572]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card4" unique_id=1271479645]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("4_sxwlk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card4" unique_id=673846535]
+layout_mode = 2
+text = "Butter"
+horizontal_alignment = 1
+
+[node name="Card5" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=417753466]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card5" unique_id=100082081]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_upyca")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card5" unique_id=1369837187]
+layout_mode = 2
+text = "Carrot"
+horizontal_alignment = 1
