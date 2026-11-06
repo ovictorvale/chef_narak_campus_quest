@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgxasg08s0lu1"
-path="res://.godot/imported/bloco_m_1280x720.png-147040c8dad57f6e0ff3fc7f144d8334.ctex"
+uid="uid://c00reksvvwbi5"
+path="res://.godot/imported/onion_without_background.png-266674a674955bc7ae96e6cf2fc172e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/bloco_m_1280x720.png"
-dest_files=["res://.godot/imported/bloco_m_1280x720.png-147040c8dad57f6e0ff3fc7f144d8334.ctex"]
+source_file="res://assets/ingredients/cards/onion_without_background.png"
+dest_files=["res://.godot/imported/onion_without_background.png-266674a674955bc7ae96e6cf2fc172e6.ctex"]
 
 [params]
 

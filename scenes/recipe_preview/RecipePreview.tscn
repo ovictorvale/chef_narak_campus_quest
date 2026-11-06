@@ -1,12 +1,25 @@
 [gd_scene format=3 uid="uid://do0htyjijb3uk"]
 
-[ext_resource type="Texture2D" uid="uid://dgxasg08s0lu1" path="res://assets/backgrounds/bloco_m_1280x720.png" id="1_85l6m"]
 [ext_resource type="Script" uid="uid://b2s4adrc0arft" path="res://scripts/recipe_preview/recipe_preview.gd" id="1_jdbm8"]
-[ext_resource type="Texture2D" uid="uid://b2coqqpjgt81o" path="res://assets/ingredients/cards/onion.png" id="3_jdbm8"]
-[ext_resource type="Texture2D" uid="uid://bv841bvbhigs6" path="res://assets/ingredients/cards/tomato.png" id="4_sxwlk"]
-[ext_resource type="Texture2D" uid="uid://kd44oxtx8qu4" path="res://assets/ingredients/cards/egg.png" id="5_dwglt"]
-[ext_resource type="Texture2D" uid="uid://6irwqt3p27mf" path="res://assets/ingredients/cards/carrot.png" id="5_upyca"]
-[ext_resource type="Texture2D" uid="uid://ctikjo1uwg4y4" path="res://assets/ingredients/cards/cheese.png" id="7_8blqx"]
+[ext_resource type="Texture2D" uid="uid://chj3a46iqj6c2" path="res://assets/backgrounds/bloco_M_1280x720.png" id="2_jdbm8"]
+[ext_resource type="Texture2D" uid="uid://bswwn242x22fx" path="res://assets/ingredients/table/pergaminho.png" id="3_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://c00reksvvwbi5" path="res://assets/ingredients/cards/onion_without_background.png" id="4_jdbm8"]
+[ext_resource type="Texture2D" uid="uid://cu0acm5eoah65" path="res://assets/ingredients/cards/tomato_without_background.png" id="5_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://dy2etsy77gqo1" path="res://assets/ingredients/cards/egg_without_background.png" id="6_upyca"]
+[ext_resource type="Texture2D" uid="uid://7huavgy5phei" path="res://assets/ingredients/cards/carrot_without_background.png" id="7_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://b6gj0ggo5vhps" path="res://assets/ingredients/cards/cheese_without_background.png" id="8_upyca"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw41y"]
+bg_color = Color(0.23211065, 0.120248444, 0.0038182244, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7245772, 0.5768406, 0.25765526, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="RecipePreview" type="Control" unique_id=1762217689]
 layout_mode = 3
@@ -21,7 +34,130 @@ script = ExtResource("1_jdbm8")
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
-texture = ExtResource("1_85l6m")
+texture = ExtResource("2_jdbm8")
+
+[node name="TableBackground" type="TextureRect" parent="." unique_id=1964906669]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(1000, 1000)
+layout_mode = 0
+offset_left = 350.0
+offset_top = 130.0
+offset_right = 950.0
+offset_bottom = 780.0
+texture = ExtResource("3_sxwlk")
+expand_mode = 1
+
+[node name="IngredientsContainer" type="VBoxContainer" parent="TableBackground" unique_id=56230634]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 80.0
+offset_right = 478.0
+offset_bottom = 562.0
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Card1" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=1865376360]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="TableBackground/IngredientsContainer/Card1" unique_id=1124245286]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("4_jdbm8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TableBackground/IngredientsContainer/Card1" unique_id=734990518]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 50
+text = "ONION"
+horizontal_alignment = 1
+
+[node name="Card2" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=1742633807]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="TableBackground/IngredientsContainer/Card2" unique_id=974823261]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_sxwlk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TableBackground/IngredientsContainer/Card2" unique_id=1744785620]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "TOMATO"
+horizontal_alignment = 1
+
+[node name="Card3" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=617579621]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="TableBackground/IngredientsContainer/Card3" unique_id=290988647]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("6_upyca")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TableBackground/IngredientsContainer/Card3" unique_id=1996959038]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "EGG"
+horizontal_alignment = 1
+
+[node name="Card4" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=413656288]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="TableBackground/IngredientsContainer/Card4" unique_id=1271479645]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("7_sxwlk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TableBackground/IngredientsContainer/Card4" unique_id=673846535]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "CARROT"
+horizontal_alignment = 1
+
+[node name="Card5" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=201382637]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="TableBackground/IngredientsContainer/Card5" unique_id=100082081]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("8_upyca")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TableBackground/IngredientsContainer/Card5" unique_id=1369837187]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "CHEESE"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=748492120]
 layout_mode = 1
@@ -31,101 +167,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TimerLabel" type="Label" parent="VBoxContainer" unique_id=690545764]
-layout_mode = 2
-text = "Tempo: 10s"
-horizontal_alignment = 1
-
-[node name="MessageLabel" type="Label" parent="VBoxContainer" unique_id=1900436993]
-layout_mode = 2
-text = "Mensagem da Ema"
-horizontal_alignment = 1
-
-[node name="IngredientsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=452879790]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Card1" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=465847812]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card1" unique_id=1124245286]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("3_jdbm8")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card1" unique_id=734990518]
-layout_mode = 2
-text = "ONION"
-horizontal_alignment = 1
-
-[node name="Card2" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=1568142740]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card2" unique_id=974823261]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("4_sxwlk")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card2" unique_id=1744785620]
-layout_mode = 2
-text = "TOMATO"
-horizontal_alignment = 1
-
-[node name="Card3" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=127061756]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card3" unique_id=290988647]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("5_dwglt")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card3" unique_id=1996959038]
-layout_mode = 2
-text = "EGG"
-horizontal_alignment = 1
-
-[node name="Card4" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=2141155572]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card4" unique_id=1271479645]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("5_upyca")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card4" unique_id=673846535]
-layout_mode = 2
-text = "CARROT"
-horizontal_alignment = 1
-
-[node name="Card5" type="VBoxContainer" parent="VBoxContainer/IngredientsContainer" unique_id=417753466]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/IngredientsContainer/Card5" unique_id=100082081]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("7_8blqx")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="VBoxContainer/IngredientsContainer/Card5" unique_id=1369837187]
-layout_mode = 2
-text = "CHEESE"
-horizontal_alignment = 1
-
 [node name="CountdownTimer" type="Timer" parent="." unique_id=1320069855]
 wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="TimerBackground" type="PanelContainer" parent="." unique_id=853312260]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_right = 132.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nw41y")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TimerBackground" unique_id=682590981]
+layout_mode = 2
+alignment = 1
+
+[node name="ClockIcon" type="Label" parent="TimerBackground/HBoxContainer" unique_id=1556734141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "⏰"
+
+[node name="TimerText" type="Label" parent="TimerBackground/HBoxContainer" unique_id=2126192831]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94266075, 7.727392e-05, 0.116698675, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 60
+text = "00:10"
