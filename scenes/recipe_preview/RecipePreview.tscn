@@ -21,6 +21,14 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sxwlk"]
+bg_color = Color(0.23137255, 0.12156863, 0.003921569, 1)
+border_color = Color(0.5529412, 0.43137255, 0.3882353, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="RecipePreview" type="Control" unique_id=1762217689]
 layout_mode = 3
 anchors_preset = 15
@@ -31,30 +39,33 @@ grow_vertical = 2
 script = ExtResource("1_jdbm8")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=451389822]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_jdbm8")
+expand_mode = 1
 
 [node name="TableBackground" type="TextureRect" parent="." unique_id=1964906669]
-custom_minimum_size = Vector2(200, 50)
 custom_maximum_size = Vector2(1000, 1000)
 layout_mode = 0
 offset_left = 350.0
 offset_top = 130.0
 offset_right = 950.0
-offset_bottom = 780.0
+offset_bottom = 730.0
 texture = ExtResource("3_sxwlk")
 expand_mode = 1
 
 [node name="IngredientsContainer" type="VBoxContainer" parent="TableBackground" unique_id=56230634]
 layout_mode = 0
 offset_left = 170.0
-offset_top = 80.0
+offset_top = 55.0
 offset_right = 478.0
-offset_bottom = 562.0
+offset_bottom = 521.0
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 0
 
 [node name="Card1" type="HBoxContainer" parent="TableBackground/IngredientsContainer" unique_id=1865376360]
 custom_minimum_size = Vector2(200, 60)
@@ -177,9 +188,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -128.0
-offset_right = 132.0
-offset_bottom = 120.0
+offset_left = 350.0
+offset_top = 45.0
+offset_right = 610.0
+offset_bottom = 165.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nw41y")
 
@@ -199,3 +211,14 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 60
 text = "00:10"
+
+[node name="MessageLabel" type="Label" parent="." unique_id=841254553]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 700.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_sxwlk")
+text = "Memorize the ingredients!"
