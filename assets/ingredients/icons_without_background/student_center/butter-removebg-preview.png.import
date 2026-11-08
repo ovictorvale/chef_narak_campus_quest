@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7huavgy5phei"
-path="res://.godot/imported/carrot_without_background.png-765bd8fce6ce1964266b12c5e51ccb5f.ctex"
+uid="uid://yekspk7mce8n"
+path="res://.godot/imported/butter-removebg-preview.png-0d4e4aae53e11b6d771d9633e7f6d9a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/cards/carrot_without_background.png"
-dest_files=["res://.godot/imported/carrot_without_background.png-765bd8fce6ce1964266b12c5e51ccb5f.ctex"]
+source_file="res://assets/ingredients/icons_without_background/student_center/butter-removebg-preview.png"
+dest_files=["res://.godot/imported/butter-removebg-preview.png-0d4e4aae53e11b6d771d9633e7f6d9a8.ctex"]
 
 [params]
 

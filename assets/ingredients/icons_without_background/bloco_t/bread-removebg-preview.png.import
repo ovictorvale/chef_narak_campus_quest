@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy2etsy77gqo1"
-path="res://.godot/imported/egg_without_background.png-a0255f0c278317fe3e128b5b74d53010.ctex"
+uid="uid://2jat7cxedto1"
+path="res://.godot/imported/bread-removebg-preview.png-86bb57e8f76a58f1f961c1efc2612dfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/cards/egg_without_background.png"
-dest_files=["res://.godot/imported/egg_without_background.png-a0255f0c278317fe3e128b5b74d53010.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png"
+dest_files=["res://.godot/imported/bread-removebg-preview.png-86bb57e8f76a58f1f961c1efc2612dfd.ctex"]
 
 [params]
 

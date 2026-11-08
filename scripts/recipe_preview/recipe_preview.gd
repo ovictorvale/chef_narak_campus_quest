@@ -1,16 +1,26 @@
 extends Control
 
-# Preparação para integração futura (Sprint 2)
-var current_block_id: String = ""
-var recipe_ingredients: Array = []
-
 @onready var timer_label = $TimerBackground/HBoxContainer/TimerText
 @onready var message_label = $MessageLabel
 @onready var countdown_timer: Timer = $CountdownTimer
+# Pega a referência do container que guarda os Cards (ajuste o caminho se necessário)
+@onready var ingredients_container = $TableBackground/IngredientsContainer
 
 func _ready() -> void:
 	message_label.text = "Memorize the ingredients!"
 	countdown_timer.timeout.connect(_on_countdown_timer_timeout)
+	
+	# Inicia o cronômetro com 10 segundos no modo padrão
+	countdown_timer.start(10.0)
+	
+	# Para testes locais, se current_level estiver vazio, forçamos o "bloco_m"
+	var level = GameState.current_level
+	if level == "":
+		level = "bloco_m"
+		
+	# Busca a receita correta e monta a interface
+	var current_recipe = GameState.RECIPES_BY_STAGE[level]
+	setup_recipe(level, current_recipe)
 
 func _process(_delta: float) -> void:
 	if not countdown_timer.is_stopped():
@@ -23,8 +33,21 @@ func _on_countdown_timer_timeout() -> void:
 	timer_label.text = "00:00"
 	print("Time's up! Transition to Collection Stage in the future...")
 
-# Função para receber os dados dinâmicos no futuro
-func setup_recipe(block_id: String, ingredients: Array) -> void:
-	current_block_id = block_id
-	recipe_ingredients = ingredients
-	# A lógica de carregar imagens/textos dinamicamente entrará aqui
+# Função que recebe os dados dinâmicos e atualiza os Cards
+func setup_recipe(block_id: String, recipe_ids: Array) -> void:
+	# Pega os 5 nós filhos (Card1 até Card5)
+	var cards = ingredients_container.get_children()
+	
+	for i in range(min(cards.size(), recipe_ids.size())):
+		var card = cards[i]
+		var ingredient_id = recipe_ids[i]
+		
+		# Acessa os dados do dicionário criado no GameState
+		var ingredient_data = GameState.INGREDIENTS_DB[ingredient_id]
+		
+		# Atualiza a imagem e o texto de cada Card
+		var texture_rect = card.get_node("TextureRect")
+		var label = card.get_node("Label")
+		
+		label.text = ingredient_data["name"]
+		texture_rect.texture = load(ingredient_data["sprite"])

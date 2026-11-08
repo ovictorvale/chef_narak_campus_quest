@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6gj0ggo5vhps"
-path="res://.godot/imported/cheese_without_background.png-d37583a1cbea291572fb3fb486ae37e7.ctex"
+uid="uid://cp3wu1pcgmwe0"
+path="res://.godot/imported/beans-removebg-preview.png-0c776576c176081d6673f85104d96d92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/cards/cheese_without_background.png"
-dest_files=["res://.godot/imported/cheese_without_background.png-d37583a1cbea291572fb3fb486ae37e7.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_h/beans-removebg-preview.png"
+dest_files=["res://.godot/imported/beans-removebg-preview.png-0c776576c176081d6673f85104d96d92.ctex"]
 
 [params]
 

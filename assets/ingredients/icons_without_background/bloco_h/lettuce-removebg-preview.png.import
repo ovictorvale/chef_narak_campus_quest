@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu0acm5eoah65"
-path="res://.godot/imported/tomato_without_background.png-646e73af881f050039d154b0ea940019.ctex"
+uid="uid://45p735xr2cl3"
+path="res://.godot/imported/lettuce-removebg-preview.png-3641b47788a71536b9b84e9e5b363e9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/cards/tomato_without_background.png"
-dest_files=["res://.godot/imported/tomato_without_background.png-646e73af881f050039d154b0ea940019.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_h/lettuce-removebg-preview.png"
+dest_files=["res://.godot/imported/lettuce-removebg-preview.png-3641b47788a71536b9b84e9e5b363e9e.ctex"]
 
 [params]
 
