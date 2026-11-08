@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var walk_speed: float = 260.0
 @export var run_speed: float = 430.0
-@export var jump_velocity: float = -600.0
+@export var jump_velocity: float = -630.0
 @export var gravity: float = 1450.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
