@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://l03akp3wb82p"]
 
 [ext_resource type="PackedScene" uid="uid://dvlwvf0bta5y" path="res://scenes/collection_stage/Narak.tscn" id="2"]
-[ext_resource type="Texture2D" uid="uid://dgxasg08s0lu1" path="res://assets/backgrounds/bloco_M_1280x720.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://chj3a46iqj6c2" path="res://assets/backgrounds/bloco_M_1280x720.png" id="3"]
 [ext_resource type="Script" path="res://scripts/collection_stage/collection_level.gd" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_recipe"]

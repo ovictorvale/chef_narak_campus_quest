@@ -1,9 +1,8 @@
 extends Node2D
-## Fase de coleta: 10 segundos de memorização, depois 5 vagas de coleta.
+## Fase de coleta: recebe a receita preparada pela RecipePreview e inicia diretamente.
 
 const RECIPE_FILE: String = "res://data/recipes_gdd14.json"
 const DEFAULT_STAGE: String = "bloco_m"
-const MEMORIZATION_SECONDS: float = 10.0
 
 # Os itens ficam distribuídos pelo percurso, próximos às plataformas e ao chão.
 const ITEM_POSITIONS: Array[Vector2] = [
@@ -22,35 +21,30 @@ const ITEM_POSITIONS: Array[Vector2] = [
 @onready var help_label: Label = get_node_or_null("HUD/HelpLabel") as Label
 
 var _catalog: Dictionary = {}
-var _memorization_left: float = MEMORIZATION_SECONDS
 var _collecting: bool = false
+var _phase_finished: bool = false
 var _collectible_nodes: Array[Area2D] = []
 var _platforms_root: Node2D
 
 
 func _ready() -> void:
+	_collecting = false
+	_phase_finished = false
+	_collectible_nodes.clear()
+	_platforms_root = null
+
 	if narak == null:
 		push_error("CollectionLevel: nó 'Narak' não foi encontrado na cena.")
 		return
 
 	_load_stage_data()
-	_set_narak_controls_enabled(false)
 	_hide_existing_platform_nodes(self)
 	_build_environment()
-	_begin_memorization()
+	# RecipePreview já realizou a memorização; iniciar diretamente a coleta.
+	if recipe_panel != null:
+		recipe_panel.hide()
+	_start_collection()
 	_update_slots()
-
-
-func _process(delta: float) -> void:
-	if _collecting:
-		return
-
-	_memorization_left = maxf(0.0, _memorization_left - delta)
-	if countdown_label != null:
-		countdown_label.text = "Memorize: %d s" % ceili(_memorization_left)
-
-	if _memorization_left <= 0.0:
-		_start_collection()
 
 
 func _load_stage_data() -> void:
@@ -98,37 +92,15 @@ func _load_stage_data() -> void:
 		push_error("CollectionLevel: a fase precisa ter exatamente 5 ingredientes-alvo.")
 		return
 
-	if GameState.current_level != stage_id or GameState.recipe_ids.is_empty():
+	# RecipePreview deve chamar GameState.start_level(stage_id, targets_value)
+	# antes de trocar para esta cena. Se a receita já chegou preparada, preservamos
+	# os dados para não zerar a partida nem repetir a etapa de memorização.
+	if GameState.recipe_ids.size() != GameState.SLOTS:
 		GameState.start_level(stage_id, targets_value)
 
 
-func _begin_memorization() -> void:
-	if GameState.recipe_ids.size() != GameState.SLOTS:
-		push_error("CollectionLevel: GameState não possui os 5 ingredientes da receita.")
-		if status_label != null:
-			status_label.text = "Erro ao carregar a receita."
-		return
-
-	var names: Array[String] = []
-	for ingredient_id in GameState.recipe_ids:
-		var ingredient_data: Variant = _catalog.get(str(ingredient_id), {})
-		var display_name: String = str(ingredient_id).capitalize()
-		if ingredient_data is Dictionary:
-			display_name = str(ingredient_data.get("name_en", display_name))
-		names.append(display_name)
-
-	if recipe_label != null:
-		recipe_label.text = "Ingredients to remember\n" + "  •  ".join(PackedStringArray(names))
-	if countdown_label != null:
-		countdown_label.text = "Memorize: 10 s"
-	if status_label != null:
-		status_label.text = "Memorize the 5 ingredients."
-	if help_label != null:
-		help_label.text = "A/D or ←/→: move   Shift: run   Space: jump"
-
-
 func _start_collection() -> void:
-	if _collecting:
+	if _collecting or _phase_finished:
 		return
 	_collecting = true
 	if recipe_panel != null:
@@ -221,6 +193,12 @@ func _on_collectible_body_entered(body: Node2D, ingredient_id: String, item: Are
 
 
 func _finish_collection() -> void:
+	if _phase_finished:
+		return
+
+	# Marca a fase como concluída antes de alterar _collecting.
+	# Assim, o timer zerado não consegue iniciar a coleta novamente.
+	_phase_finished = true
 	_collecting = false
 	for item in _collectible_nodes:
 		if is_instance_valid(item):
@@ -245,7 +223,7 @@ func _build_environment() -> void:
 
 
 func _build_platforms() -> void:
-	# As plataformas só são criadas quando o timer termina.
+	# As plataformas são criadas ao entrar na CollectionLevel, após a RecipePreview.
 	if _platforms_root != null:
 		return
 
@@ -284,7 +262,7 @@ func _set_narak_controls_enabled(enabled: bool) -> void:
 
 func _hide_existing_platform_nodes(parent_node: Node) -> void:
 	# Esconde plataformas que já estavam salvas na cena .tscn.
-	# Assim, somente as plataformas criadas por este script aparecem após o timer.
+	# As plataformas da coleta são criadas pelo script ao entrar nesta fase.
 	for child in parent_node.get_children():
 		var node_name: String = child.name.to_lower()
 		var is_platform_node: bool = (
