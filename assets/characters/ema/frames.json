@@ -1,0 +1,51 @@
+{
+  "canvas": [
+    200,
+    176
+  ],
+  "animations": {
+    "idle": {
+      "count": 4,
+      "fps": 3,
+      "loop": true,
+      "foot_y": 158
+    },
+    "walk": {
+      "count": 6,
+      "fps": 7,
+      "loop": true,
+      "foot_y": 158
+    },
+    "run": {
+      "count": 6,
+      "fps": 10,
+      "loop": true,
+      "foot_y": 158
+    },
+    "jump": {
+      "count": 4,
+      "fps": 5,
+      "loop": false,
+      "foot_y": 158
+    },
+    "cheer": {
+      "count": 4,
+      "fps": 5,
+      "loop": false,
+      "foot_y": 158
+    },
+    "support": {
+      "count": 4,
+      "fps": 4,
+      "loop": true,
+      "foot_y": 158
+    },
+    "sad": {
+      "count": 4,
+      "fps": 4,
+      "loop": false,
+      "foot_y": 158
+    }
+  },
+  "pivot": "bottom-center; frame equal for every animation"
+}

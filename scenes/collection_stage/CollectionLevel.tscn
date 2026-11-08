@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://l03akp3wb82p"]
+
+[ext_resource type="PackedScene" uid="uid://dvlwvf0bta5y" path="res://scenes/collection_stage/Narak.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dgxasg08s0lu1" path="res://assets/backgrounds/bloco_m_1280x720.png" id="3"]
+[ext_resource type="Script" path="res://scripts/collection_stage/collection_level.gd" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_recipe"]
+bg_color = Color(0.05, 0.1, 0.16, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.78, 0.95, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="CollectionLevel" type="Node2D" unique_id=376163448]
+script = ExtResource("4")
+
+[node name="BackgroundLeft" type="Sprite2D" parent="." unique_id=484050735]
+position = Vector2(640, 360)
+texture = ExtResource("3")
+
+[node name="BackgroundRight" type="Sprite2D" parent="." unique_id=747024249]
+position = Vector2(1920, 360)
+texture = ExtResource("3")
+
+[node name="Narak" parent="." unique_id=2123874728 instance=ExtResource("2")]
+position = Vector2(124, 649)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2118702987]
+
+[node name="RecipePanel" type="PanelContainer" parent="HUD" unique_id=35613540]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 300.0
+offset_top = 24.0
+offset_right = -300.0
+offset_bottom = 174.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_recipe")
+
+[node name="RecipeContent" type="VBoxContainer" parent="HUD/RecipePanel" unique_id=121169026]
+layout_mode = 2
+
+[node name="RecipeLabel" type="Label" parent="HUD/RecipePanel/RecipeContent" unique_id=1521638057]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Ingredients to remember"
+horizontal_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="HUD/RecipePanel/RecipeContent" unique_id=212225644]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Memorize: 10 s"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=1201692023]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 400.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Memorize the 5 ingredients."
+
+[node name="SlotsLabel" type="Label" parent="HUD" unique_id=396540425]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Collection slots: 0 / 5"
+horizontal_alignment = 2
+
+[node name="HelpLabel" type="Label" parent="HUD" unique_id=1927403886]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -44.0
+offset_right = -24.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "A/D or ←/→: move   Shift: run   Space: jump"
