@@ -10,39 +10,39 @@ const APPROVAL_PERCENT := 70   # Accuracy mínima para concluir a fase
 # --- DADOS ESTRUTURADOS (Sprint 2 - Issue #6) ---
 const INGREDIENTS_DB = {
 	# Fase M
-	"id_onion": {"name": "Onion", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png"},
-	"id_tomato": {"name": "Tomato", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png"},
-	"id_egg": {"name": "Egg", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/egg_without_background.png"},
-	"id_carrot": {"name": "Carrot", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png"},
-	"id_cheese": {"name": "Cheese", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png"},
+	"onion": {"name": "Onion", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png"},
+	"tomato": {"name": "Tomato", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png"},
+	"egg": {"name": "Egg", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/egg_without_background.png"},
+	"carrot": {"name": "Carrot", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png"},
+	"cheese": {"name": "Cheese", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png"},
 	
 	# Fase T
-	"id_bread": {"name": "Bread", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png"},
-	"id_milk": {"name": "Milk", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/milk-removebg-preview.png"},
-	"id_chicken": {"name": "Chicken", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/chicken-removebg-preview.png"},
-	"id_potato": {"name": "Potato", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/potato-removebg-preview.png"},
-	"id_rice": {"name": "Rice", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/rice-removebg-preview.png"},
+	"bread": {"name": "Bread", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png"},
+	"milk": {"name": "Milk", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/milk-removebg-preview.png"},
+	"chicken": {"name": "Chicken", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/chicken-removebg-preview.png"},
+	"potato": {"name": "Potato", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/potato-removebg-preview.png"},
+	"rice": {"name": "Rice", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/rice-removebg-preview.png"},
 	
 	# Fase H
-	"id_lettuce": {"name": "Lettuce", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/lettuce-removebg-preview.png"},
-	"id_cucumber": {"name": "Cucumber", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/cucumber-removebg-preview.png"},
-	"id_corn": {"name": "Corn", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/corn-removebg-preview.png"},
-	"id_beans": {"name": "Beans", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/beans-removebg-preview.png"},
-	"id_apple": {"name": "Apple", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/apple-removebg-preview.png"},
+	"lettuce": {"name": "Lettuce", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/lettuce-removebg-preview.png"},
+	"cucumber": {"name": "Cucumber", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/cucumber-removebg-preview.png"},
+	"corn": {"name": "Corn", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/corn-removebg-preview.png"},
+	"beans": {"name": "Beans", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/beans-removebg-preview.png"},
+	"apple": {"name": "Apple", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/apple-removebg-preview.png"},
 	
 	# Student Center
-	"id_flour": {"name": "Flour", "sprite": "res://assets/ingredients/icons_without_background/student_center/flour-removebg-preview.png"},
-	"id_butter": {"name": "Butter", "sprite": "res://assets/ingredients/icons_without_background/student_center/butter-removebg-preview.png"},
-	"id_sugar": {"name": "Sugar", "sprite": "res://assets/ingredients/icons_without_background/student_center/sugar-removebg-preview.png"},
-	"id_strawberry": {"name": "Strawberry", "sprite": "res://assets/ingredients/icons_without_background/student_center/strawberry-removebg-preview.png"},
-	"id_chocolate": {"name": "Chocolate", "sprite": "res://assets/ingredients/icons_without_background/student_center/chocolate-removebg-preview.png"}
+	"flour": {"name": "Flour", "sprite": "res://assets/ingredients/icons_without_background/student_center/flour-removebg-preview.png"},
+	"butter": {"name": "Butter", "sprite": "res://assets/ingredients/icons_without_background/student_center/butter-removebg-preview.png"},
+	"sugar": {"name": "Sugar", "sprite": "res://assets/ingredients/icons_without_background/student_center/sugar-removebg-preview.png"},
+	"strawberry": {"name": "Strawberry", "sprite": "res://assets/ingredients/icons_without_background/student_center/strawberry-removebg-preview.png"},
+	"chocolate": {"name": "Chocolate", "sprite": "res://assets/ingredients/icons_without_background/student_center/chocolate-removebg-preview.png"}
 }
 
 const RECIPES_BY_STAGE = {
-	"bloco_m": ["id_onion", "id_tomato", "id_egg", "id_carrot", "id_cheese"],
-	"bloco_t": ["id_bread", "id_milk", "id_chicken", "id_potato", "id_rice"],
-	"bloco_h": ["id_lettuce", "id_cucumber", "id_corn", "id_beans", "id_apple"],
-	"student_center": ["id_flour", "id_butter", "id_sugar", "id_strawberry", "id_chocolate"]
+	"bloco_m": ["onion", "tomato", "egg", "carrot", "cheese"],
+	"bloco_t": ["bread", "milk", "chicken", "potato", "rice"],
+	"bloco_h": ["lettuce", "cucumber", "corn", "beans", "apple"],
+	"student_center": ["flour", "butter", "sugar", "strawberry", "chocolate"]
 }
 # ------------------------------------------------
 
@@ -67,11 +67,15 @@ func start_level(level_id: String, targets: Array) -> void:
 
 ## Registra uma coleta. Cada coleta consome uma vaga, acertando ou errando.
 ## Retorna true se foi acerto único. Com as vagas esgotadas, ignora a coleta.
+## Validação: só é acerto se o ingrediente pertence à receita (recipe_ids)
+## e ainda não foi coletado. Repetir um ingrediente correto conta como erro.
 func register_collection(ingredient_id: String) -> bool:
 	if is_collection_full():
 		push_warning("GameState: as %d vagas da fase já foram usadas." % SLOTS)
 		return false
-	var is_hit := ingredient_id in recipe_ids and ingredient_id not in collected_ids
+	var belongs_to_recipe := ingredient_id in recipe_ids
+	var already_collected := ingredient_id in collected_ids
+	var is_hit := belongs_to_recipe and not already_collected
 	collected_ids.append(ingredient_id)
 	if is_hit:
 		correct_count += 1
@@ -87,24 +91,30 @@ func is_collection_full() -> bool:
 	return collected_ids.size() >= SLOTS
 
 
-## PROVISÓRIO: a Sprint 2 (#8) refina o cálculo de Accuracy.
+## Accuracy = acertos únicos / quantidade de alvos × 100 (arredondado).
+## Sem receita carregada, devolve 0.
 func get_accuracy_percent() -> int:
-	return roundi(correct_count * 100.0 / SLOTS)
+	var targets := recipe_ids.size()
+	if targets == 0:
+		return 0
+	return roundi(correct_count * 100.0 / targets)
 
 
-## PROVISÓRIO: a Sprint 2 (#8) refina a regra de aprovação.
+## Aprovação depende SÓ da Accuracy (>= 70%). O score é informativo e
+## nunca substitui a Accuracy.
 func is_approved() -> bool:
 	return get_accuracy_percent() >= APPROVAL_PERCENT
 
 
-## Só para testar a ResultScreen sem precisar jogar uma partida.
-func load_preview_data(success: bool) -> void:
-	# Agora utiliza a constante oficial do bloco M
-	start_level("bloco_m", RECIPES_BY_STAGE["bloco_m"])
+## Só para testar a ResultScreen sem jogar uma partida.
+## `hits` = quantos ingredientes corretos (0 a 5); o resto são erros.
+func load_preview_data(hits: int) -> void:
+	# Pega os alvos do bloco M e usa o bloco T como banco de erros
+	var targets: Array = RECIPES_BY_STAGE["bloco_m"]
+	var wrongs: Array = RECIPES_BY_STAGE["bloco_t"] 
 	
-	var picks: Array[String] = ["id_onion", "id_tomato", "id_egg", "id_carrot", "id_bread"]
-	if not success:
-		picks = ["id_onion", "id_tomato", "id_bread", "id_milk", "id_potato"]
-		
-	for id in picks:
-		register_collection(id)
+	start_level("bloco_m", targets)
+	hits = clampi(hits, 0, SLOTS)
+	
+	for i in SLOTS:
+		register_collection(targets[i] if i < hits else wrongs[i])

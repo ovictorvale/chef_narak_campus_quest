@@ -3,8 +3,18 @@ extends Control
 @onready var timer_label = $TimerBackground/HBoxContainer/TimerText
 @onready var message_label = $MessageLabel
 @onready var countdown_timer: Timer = $CountdownTimer
-# Pega a referência do container que guarda os Cards (ajuste o caminho se necessário)
 @onready var ingredients_container = $TableBackground/IngredientsContainer
+
+# 1. Referência ao nó de fundo
+@onready var main_background = $TextureRect
+
+# 2. Dicionário com as texturas (verifique se a extensão é .png ou .jpeg no seu projeto)
+const BACKGROUNDS = {
+	"bloco_m": preload("res://assets/backgrounds/bloco_M_1280x720.png"),
+	"bloco_t": preload("res://assets/backgrounds/bloco_t_1280x720.png"),
+	"bloco_h": preload("res://assets/backgrounds/bloco_h_1280x720.png"),
+	"student_center": preload("res://assets/backgrounds/student_center_1280x720.png")
+}
 
 func _ready() -> void:
 	message_label.text = "Memorize the ingredients!"
@@ -17,6 +27,10 @@ func _ready() -> void:
 	var level = GameState.current_level
 	if level == "":
 		level = "bloco_m"
+		
+	# 3. Troca a textura dinamicamente
+	if BACKGROUNDS.has(level):
+		main_background.texture = BACKGROUNDS[level]
 		
 	# Busca a receita correta e monta a interface
 	var current_recipe = GameState.RECIPES_BY_STAGE[level]
