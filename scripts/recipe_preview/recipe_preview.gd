@@ -34,6 +34,7 @@ func _ready() -> void:
 		
 	# Busca a receita correta e monta a interface
 	var current_recipe = GameState.RECIPES_BY_STAGE[level]
+	GameState.start_level(level, current_recipe)
 	setup_recipe(level, current_recipe)
 
 func _process(_delta: float) -> void:
