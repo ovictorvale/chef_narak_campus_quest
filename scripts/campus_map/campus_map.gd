@@ -15,13 +15,6 @@ const ICON_CURRENT = preload("res://assets/map/marcador_arrow.png")
 const ICON_COMPLETED = preload("res://assets/map/marcador_check.png")
 const ICON_LOCKED = preload("res://assets/map/marcador_lock.png")
 
-# TESTES TEMPORÁRIOS
-# 0 = funcionamento normal
-# 1 = simular Block M concluído
-# 2 = simular Block T como bloco atual
-# Restaurar para 0 antes do commit.
-const TEST_SCENARIO := 2
-
 # Referências aos botões da cena
 @onready var block_m_button: Button = $MenuContent/Content/BlockMButton
 @onready var block_t_button: Button = $MenuContent/Content/BlockTButton
@@ -30,42 +23,19 @@ const TEST_SCENARIO := 2
 
 
 func _ready() -> void:
-	# Simula o progresso apenas quando um teste está ativado.
-	_apply_test_scenario()
-
-	# Configura cada bloco.
+	# Configura os quatro blocos ao abrir o mapa.
 	_configure_block(block_m_button, "bloco_m")
 	_configure_block(block_t_button, "bloco_t")
 	_configure_block(block_h_button, "bloco_h")
 	_configure_block(student_center_button, "student_center")
 
 
-# Simulação temporária para validar os indicadores.
-func _apply_test_scenario() -> void:
-	match TEST_SCENARIO:
-		1:
-			# Block M concluído; Block T liberado.
-			GameState.unlocked_levels.assign([
-				"bloco_m",
-				"bloco_t"
-			])
-			GameState.current_level = "bloco_m"
-
-		2:
-			# Block M concluído; Block T selecionado.
-			GameState.unlocked_levels.assign([
-				"bloco_m",
-				"bloco_t"
-			])
-			GameState.current_level = "bloco_t"
-
-
-# Configura o botão e o indicador de cada bloco.
+# Configura o botão e o indicador visual de cada bloco.
 func _configure_block(button: Button, stage_id: String) -> void:
 	var unlocked: bool = stage_id in GameState.unlocked_levels
 	var status_icon: TextureRect = button.get_node("StatusIcon")
 
-	# Bloqueia a interação quando necessário.
+	# Impede a seleção de blocos bloqueados.
 	button.disabled = not unlocked
 
 	if not unlocked:
@@ -73,8 +43,8 @@ func _configure_block(button: Button, stage_id: String) -> void:
 		status_icon.texture = ICON_LOCKED
 		return
 
-	# Verifica se um bloco posterior já está desbloqueado.
-	# Neste caso, consideramos o bloco anterior concluído.
+	# Verifica se algum bloco posterior está desbloqueado.
+	# Neste caso, o bloco anterior é considerado concluído.
 	var completed: bool = false
 	var stage_index: int = STAGE_ORDER.find(stage_id)
 
@@ -83,7 +53,7 @@ func _configure_block(button: Button, stage_id: String) -> void:
 			completed = true
 			break
 
-	# Completed tem prioridade sobre Current.
+	# Define o indicador visual conforme o estado.
 	if completed:
 		status_icon.texture = ICON_COMPLETED
 		button.tooltip_text = "Completed"
@@ -96,17 +66,17 @@ func _configure_block(button: Button, stage_id: String) -> void:
 		status_icon.texture = ICON_AVAILABLE
 		button.tooltip_text = "Available"
 
-	# Conecta o botão à seleção do bloco.
+	# Conecta o botão à seleção da fase.
 	button.pressed.connect(_on_stage_selected.bind(stage_id))
 
 
 # Executada quando o jogador seleciona um bloco.
 func _on_stage_selected(stage_id: String) -> void:
-	# Proteção contra acesso a blocos bloqueados.
+	# Impede o acesso a blocos bloqueados.
 	if stage_id not in GameState.unlocked_levels:
 		return
 
-	# Registra o bloco escolhido.
+	# Registra o bloco selecionado.
 	GameState.current_level = stage_id
 
 	print("Selected block: ", stage_id)
