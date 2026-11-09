@@ -1,6 +1,116 @@
 [gd_scene format=3 uid="uid://tt7iupaud6vg"]
 
 [ext_resource type="Script" uid="uid://brwvvx52j40bs" path="res://scripts/campus_map/campus_map.gd" id="1_5ky36"]
+[ext_resource type="Texture2D" uid="uid://dwwpe8u8tk5d" path="res://assets/map/campus_map_clean_1280x720.png" id="2_3p56x"]
+[ext_resource type="Texture2D" uid="uid://ciim1totjtgbk" path="res://assets/map/marcador_star.png" id="3_wogup"]
+[ext_resource type="Texture2D" uid="uid://w5olxkyaydkh" path="res://assets/map/marcador_lock.png" id="4_1gjp0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5vti"]
+bg_color = Color(0.078431375, 0.17254902, 0.25882354, 0.9019608)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0110m"]
+bg_color = Color(0.09019608, 0.19215687, 0.2901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u01ie"]
+bg_color = Color(0.0627451, 0.13725491, 0.18039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpodf"]
+bg_color = Color(0.15686275, 0.31764707, 0.41568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p56x"]
+bg_color = Color(0.09411765, 0.23921569, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wogup"]
+bg_color = Color(0.15686275, 0.38431373, 0.3254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gjp0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni81g"]
+bg_color = Color(0.15686275, 0.38431373, 0.3254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iw8kh"]
+bg_color = Color(0.25490198, 0.28627452, 0.3019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5254902, 0.5686275, 0.5803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exwjw"]
+bg_color = Color(0.25490198, 0.28627452, 0.3019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5254902, 0.5686275, 0.5803922, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="CampusMap" type="Control" unique_id=1162271955]
 layout_mode = 3
@@ -11,7 +121,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5ky36")
 
-[node name="Background" type="ColorRect" parent="." unique_id=420544093]
+[node name="Background" type="TextureRect" parent="." unique_id=1809457085]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,9 +129,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.09019608, 0.19607843, 0.2901961, 1)
+texture = ExtResource("2_3p56x")
 
-[node name="MenuContent" type="CenterContainer" parent="." unique_id=226402456]
+[node name="MenuContent" type="Control" parent="." unique_id=741423324]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,26 +139,157 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="MenuContent" unique_id=66303923]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="Content" type="Control" parent="MenuContent" unique_id=906653678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderPanel" type="Panel" parent="MenuContent/Content" unique_id=771376645]
+layout_mode = 1
+offset_left = 350.0
+offset_top = 2.0
+offset_right = 930.0
+offset_bottom = 114.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v5vti")
 
 [node name="Campus Map" type="Label" parent="MenuContent/Content" unique_id=1307969052]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
+layout_mode = 0
+offset_left = 525.0
+offset_top = 3.0
+offset_right = 752.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 38
 text = "Campus Map"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Subtitle" type="Label" parent="MenuContent/Content" unique_id=1691932705]
-layout_mode = 2
+layout_mode = 0
+offset_left = 520.0
+offset_top = 70.0
+offset_right = 774.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 0.8901961, 0.6392157, 1)
 theme_override_font_sizes/font_size = 20
-text = "Sprint 2"
+text = "Choose a building to start!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BackButton" type="Button" parent="MenuContent/Content" unique_id=859686433]
-layout_mode = 2
-text = "Back to Menu"
+layout_mode = 0
+offset_left = 24.0
+offset_top = 650.0
+offset_right = 219.0
+offset_bottom = 698.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0110m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u01ie")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gpodf")
+text = "← Back to Menu"
+
+[node name="BlockMButton" type="Button" parent="MenuContent/Content" unique_id=1134449123]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 230.0
+offset_right = 285.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_1gjp0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_iw8kh")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_exwjw")
+text = "Block M"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockMButton" unique_id=1746103855]
+layout_mode = 1
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("3_wogup")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockTButton" type="Button" parent="MenuContent/Content" unique_id=1328814306]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 260.0
+offset_right = 960.0
+offset_bottom = 304.0
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Block T"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockTButton" unique_id=726113191]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockHButton" type="Button" parent="MenuContent/Content" unique_id=133073209]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 600.0
+offset_right = 500.0
+offset_bottom = 644.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Block H"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockHButton" unique_id=1458377999]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StudentCenterButton" type="Button" parent="MenuContent/Content" unique_id=1544296451]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 605.0
+offset_right = 960.0
+offset_bottom = 649.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Student Center
+"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/StudentCenterButton" unique_id=353700828]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="MenuContent/Content/BackButton" to="." method="_on_back_button_pressed"]
