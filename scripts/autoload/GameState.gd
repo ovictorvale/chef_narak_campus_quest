@@ -27,14 +27,16 @@ func start_level(level_id: String, targets: Array) -> void:
 
 
 ## Registra uma coleta. Cada coleta consome uma vaga, acertando ou errando.
-## Retorna true se foi acerto único.
-## Registra uma coleta. Cada coleta consome uma vaga, acertando ou errando.
 ## Retorna true se foi acerto único. Com as vagas esgotadas, ignora a coleta.
+## Validação: só é acerto se o ingrediente pertence à receita (recipe_ids)
+## e ainda não foi coletado. Repetir um ingrediente correto conta como erro.
 func register_collection(ingredient_id: String) -> bool:
 	if is_collection_full():
 		push_warning("GameState: as %d vagas da fase já foram usadas." % SLOTS)
 		return false
-	var is_hit := ingredient_id in recipe_ids and ingredient_id not in collected_ids
+	var belongs_to_recipe := ingredient_id in recipe_ids
+	var already_collected := ingredient_id in collected_ids
+	var is_hit := belongs_to_recipe and not already_collected
 	collected_ids.append(ingredient_id)
 	if is_hit:
 		correct_count += 1
@@ -50,21 +52,27 @@ func is_collection_full() -> bool:
 	return collected_ids.size() >= SLOTS
 
 
-## PROVISÓRIO: a Sprint 2 (#8) refina o cálculo de Accuracy.
+## Accuracy = acertos únicos / quantidade de alvos × 100 (arredondado).
+## Sem receita carregada, devolve 0.
 func get_accuracy_percent() -> int:
-	return roundi(correct_count * 100.0 / SLOTS)
+	var targets := recipe_ids.size()
+	if targets == 0:
+		return 0
+	return roundi(correct_count * 100.0 / targets)
 
 
-## PROVISÓRIO: a Sprint 2 (#8) refina a regra de aprovação.
+## Aprovação depende SÓ da Accuracy (>= 70%). O score é informativo e
+## nunca substitui a Accuracy.
 func is_approved() -> bool:
 	return get_accuracy_percent() >= APPROVAL_PERCENT
 
 
-## Só para testar a ResultScreen sem precisar jogar uma partida.
-func load_preview_data(success: bool) -> void:
-	start_level("bloco_m", ["onion", "tomato", "egg", "carrot", "cheese"])
-	var picks: Array[String] = ["onion", "tomato", "egg", "carrot", "bread"]
-	if not success:
-		picks = ["onion", "tomato", "bread", "milk", "potato"]
-	for id in picks:
-		register_collection(id)
+## Só para testar a ResultScreen sem jogar uma partida.
+## `hits` = quantos ingredientes corretos (0 a 5); o resto são erros.
+func load_preview_data(hits: int) -> void:
+	var targets: Array[String] = ["onion", "tomato", "egg", "carrot", "cheese"]
+	var wrongs: Array[String] = ["bread", "milk", "potato", "rice", "flour"]
+	start_level("bloco_m", targets)
+	hits = clampi(hits, 0, SLOTS)
+	for i in SLOTS:
+		register_collection(targets[i] if i < hits else wrongs[i])
