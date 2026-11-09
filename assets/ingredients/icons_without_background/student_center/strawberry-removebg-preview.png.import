@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c00reksvvwbi5"
-path="res://.godot/imported/onion_without_background.png-266674a674955bc7ae96e6cf2fc172e6.ctex"
+uid="uid://suth12ctjeot"
+path="res://.godot/imported/strawberry-removebg-preview.png-3314fa45686d538c370650cd2d6f6e10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/cards/onion_without_background.png"
-dest_files=["res://.godot/imported/onion_without_background.png-266674a674955bc7ae96e6cf2fc172e6.ctex"]
+source_file="res://assets/ingredients/icons_without_background/student_center/strawberry-removebg-preview.png"
+dest_files=["res://.godot/imported/strawberry-removebg-preview.png-3314fa45686d538c370650cd2d6f6e10.ctex"]
 
 [params]
 

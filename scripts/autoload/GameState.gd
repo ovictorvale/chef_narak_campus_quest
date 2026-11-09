@@ -7,6 +7,45 @@ const POINTS_PER_HIT := 10     # acerto único
 const POINTS_PER_MISS := -5    # erro
 const APPROVAL_PERCENT := 70   # Accuracy mínima para concluir a fase
 
+# --- DADOS ESTRUTURADOS (Sprint 2 - Issue #6) ---
+const INGREDIENTS_DB = {
+	# Fase M
+	"onion": {"name": "Onion", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png"},
+	"tomato": {"name": "Tomato", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png"},
+	"egg": {"name": "Egg", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/egg_without_background.png"},
+	"carrot": {"name": "Carrot", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png"},
+	"cheese": {"name": "Cheese", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png"},
+	
+	# Fase T
+	"bread": {"name": "Bread", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png"},
+	"milk": {"name": "Milk", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/milk-removebg-preview.png"},
+	"chicken": {"name": "Chicken", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/chicken-removebg-preview.png"},
+	"potato": {"name": "Potato", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/potato-removebg-preview.png"},
+	"rice": {"name": "Rice", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/rice-removebg-preview.png"},
+	
+	# Fase H
+	"lettuce": {"name": "Lettuce", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/lettuce-removebg-preview.png"},
+	"cucumber": {"name": "Cucumber", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/cucumber-removebg-preview.png"},
+	"corn": {"name": "Corn", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/corn-removebg-preview.png"},
+	"beans": {"name": "Beans", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/beans-removebg-preview.png"},
+	"apple": {"name": "Apple", "sprite": "res://assets/ingredients/icons_without_background/bloco_h/apple-removebg-preview.png"},
+	
+	# Student Center
+	"flour": {"name": "Flour", "sprite": "res://assets/ingredients/icons_without_background/student_center/flour-removebg-preview.png"},
+	"butter": {"name": "Butter", "sprite": "res://assets/ingredients/icons_without_background/student_center/butter-removebg-preview.png"},
+	"sugar": {"name": "Sugar", "sprite": "res://assets/ingredients/icons_without_background/student_center/sugar-removebg-preview.png"},
+	"strawberry": {"name": "Strawberry", "sprite": "res://assets/ingredients/icons_without_background/student_center/strawberry-removebg-preview.png"},
+	"chocolate": {"name": "Chocolate", "sprite": "res://assets/ingredients/icons_without_background/student_center/chocolate-removebg-preview.png"}
+}
+
+const RECIPES_BY_STAGE = {
+	"bloco_m": ["onion", "tomato", "egg", "carrot", "cheese"],
+	"bloco_t": ["bread", "milk", "chicken", "potato", "rice"],
+	"bloco_h": ["lettuce", "cucumber", "corn", "beans", "apple"],
+	"student_center": ["flour", "butter", "sugar", "strawberry", "chocolate"]
+}
+# ------------------------------------------------
+
 var current_level: String = ""                 # id da fase, ex.: "bloco_m"
 var recipe_ids: Array[String] = []             # ingredientes-alvo da receita
 var collected_ids: Array[String] = []          # tudo que foi coletado, na ordem
@@ -70,9 +109,12 @@ func is_approved() -> bool:
 ## Só para testar a ResultScreen sem jogar uma partida.
 ## `hits` = quantos ingredientes corretos (0 a 5); o resto são erros.
 func load_preview_data(hits: int) -> void:
-	var targets: Array[String] = ["onion", "tomato", "egg", "carrot", "cheese"]
-	var wrongs: Array[String] = ["bread", "milk", "potato", "rice", "flour"]
+	# Pega os alvos do bloco M e usa o bloco T como banco de erros
+	var targets: Array = RECIPES_BY_STAGE["bloco_m"]
+	var wrongs: Array = RECIPES_BY_STAGE["bloco_t"] 
+	
 	start_level("bloco_m", targets)
 	hits = clampi(hits, 0, SLOTS)
+	
 	for i in SLOTS:
 		register_collection(targets[i] if i < hits else wrongs[i])
