@@ -3,13 +3,16 @@ extends Node2D
 
 const RECIPE_FILE: String = "res://data/recipes_gdd14.json"
 const DEFAULT_STAGE: String = "bloco_m"
+const INGREDIENT_SCENE: PackedScene = preload("res://scenes/collection_stage/Ingredient.tscn")
+const GROUND_ITEM_Y: float = 615.0
+const MIN_ITEM_DISTANCE: float = 125.0
 
-# Os itens ficam distribuídos pelo percurso, próximos às plataformas e ao chão.
-const ITEM_POSITIONS: Array[Vector2] = [
-	Vector2(300, 610), Vector2(540, 500), Vector2(790, 610),
-	Vector2(1010, 435), Vector2(1260, 610), Vector2(1510, 500),
-	Vector2(1760, 610), Vector2(1990, 435), Vector2(2220, 610),
-	Vector2(2440, 500)
+# Pontos no topo das plataformas criadas em _build_platforms().
+# Os ingredientes aparecem sobre o chão ou sobre estas plataformas, em locais
+# que o Narak consegue alcançar durante o percurso.
+const PLATFORM_SPAWN_POINTS: Array[Vector2] = [
+	Vector2(280, 560), Vector2(730, 535), Vector2(1180, 510),
+	Vector2(1630, 485), Vector2(2080, 460)
 ]
 
 @onready var narak: CharacterBody2D = get_node_or_null("Narak") as CharacterBody2D
@@ -92,10 +95,13 @@ func _load_stage_data() -> void:
 		push_error("CollectionLevel: a fase precisa ter exatamente 5 ingredientes-alvo.")
 		return
 
-	# RecipePreview deve chamar GameState.start_level(stage_id, targets_value)
-	# antes de trocar para esta cena. Se a receita já chegou preparada, preservamos
-	# os dados para não zerar a partida nem repetir a etapa de memorização.
-	if GameState.recipe_ids.size() != GameState.SLOTS:
+	# RecipePreview deve preparar o estado antes de trocar para esta cena.
+	# Só preservamos os dados quando pertencem à fase que está sendo aberta.
+	var recipe_is_ready: bool = (
+		GameState.current_level == stage_id
+		and GameState.recipe_ids.size() == GameState.SLOTS
+	)
+	if not recipe_is_ready:
 		GameState.start_level(stage_id, targets_value)
 
 
@@ -123,18 +129,62 @@ func _spawn_collectibles() -> void:
 		if ingredient_id not in GameState.recipe_ids:
 			distractors.append(ingredient_id)
 
+	if distractors.size() < GameState.SLOTS:
+		push_error("CollectionLevel: são necessários pelo menos 5 distratores no catálogo.")
+		return
+
 	distractors.shuffle()
-	for index in range(mini(GameState.SLOTS, distractors.size())):
+	for index in range(GameState.SLOTS):
 		ids.append(distractors[index])
 
+	# A ordem dos ingredientes e suas posições mudam a cada partida.
 	ids.shuffle()
-	for index in range(mini(ids.size(), ITEM_POSITIONS.size())):
-		_create_collectible(ids[index], ITEM_POSITIONS[index])
+	var spawn_positions: Array[Vector2] = _generate_spawn_positions(ids.size())
+	for index in range(mini(ids.size(), spawn_positions.size())):
+		_create_collectible(ids[index], spawn_positions[index])
 
 	if _collectible_nodes.is_empty():
 		if status_label != null:
-			status_label.text = "No ingredient icons could be loaded. Check recipes_gdd14.json."
+			status_label.text = "Ingredient icons could not be loaded. Check recipes_gdd14.json."
 		push_error("CollectionLevel: nenhum ingrediente foi criado; confira os caminhos 'icon' no JSON.")
+
+
+func _generate_spawn_positions(amount: int) -> Array[Vector2]:
+	var candidates: Array[Vector2] = []
+
+	# Muitos pontos possíveis no chão garantem distribuição ao longo de todo o mapa.
+	for index in range(42):
+		candidates.append(Vector2(randf_range(260.0, 2480.0), GROUND_ITEM_Y))
+
+	# Também há pontos nas plataformas, sempre um pouco acima da superfície.
+	for platform_point in PLATFORM_SPAWN_POINTS:
+		candidates.append(Vector2(
+			platform_point.x + randf_range(-28.0, 28.0),
+			platform_point.y - 42.0
+		))
+
+	candidates.shuffle()
+	var selected: Array[Vector2] = []
+	for candidate in candidates:
+		var has_enough_space: bool = true
+		for chosen_position in selected:
+			if candidate.distance_to(chosen_position) < MIN_ITEM_DISTANCE:
+				has_enough_space = false
+				break
+		if has_enough_space:
+			selected.append(candidate)
+		if selected.size() >= amount:
+			break
+
+	# Reserva de segurança: mesmo com uma combinação aleatória muito próxima,
+	# todos os 10 ingredientes recebem uma posição no chão.
+	var fallback_x: float = 300.0
+	while selected.size() < amount:
+		var fallback_position := Vector2(fallback_x, GROUND_ITEM_Y)
+		selected.append(fallback_position)
+		fallback_x += 210.0
+
+	return selected
 
 
 func _create_collectible(ingredient_id: String, world_position: Vector2) -> void:
@@ -152,34 +202,24 @@ func _create_collectible(ingredient_id: String, world_position: Vector2) -> void
 		push_warning("CollectionLevel: não foi possível carregar o ícone de " + ingredient_id)
 		return
 
-	var item := Area2D.new()
-	item.name = "Collectible_" + ingredient_id
+	var item := INGREDIENT_SCENE.instantiate() as CollectibleIngredient
+	if item == null:
+		push_error("CollectionLevel: não foi possível instanciar Ingredient.tscn.")
+		return
+
+	item.name = "Ingredient_" + ingredient_id
 	item.position = world_position
-	item.collision_layer = 0
-	item.collision_mask = 1
-	item.monitoring = true
-
-	var sprite := Sprite2D.new()
-	sprite.texture = texture
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2(0.48, 0.48)
-	item.add_child(sprite)
-
-	var collision := CollisionShape2D.new()
-	var shape := CircleShape2D.new()
-	shape.radius = 30.0
-	collision.shape = shape
-	item.add_child(collision)
-
-	item.body_entered.connect(_on_collectible_body_entered.bind(ingredient_id, item))
+	item.configure(ingredient_id, texture)
+	item.collected.connect(_on_ingredient_collected)
 	add_child(item)
 	_collectible_nodes.append(item)
 
 
-func _on_collectible_body_entered(body: Node2D, ingredient_id: String, item: Area2D) -> void:
-	if body != narak or not _collecting or GameState.is_collection_full():
+func _on_ingredient_collected(ingredient_id: String, item: Area2D) -> void:
+	if not _collecting or _phase_finished or GameState.is_collection_full():
 		return
 
+	# O ID é enviado pelo ingrediente; GameState decide se é alvo ou distrator.
 	var was_correct: bool = GameState.register_collection(ingredient_id)
 	item.queue_free()
 	_collectible_nodes.erase(item)
