@@ -7,14 +7,6 @@ const INGREDIENT_SCENE: PackedScene = preload("res://scenes/collection_stage/Ing
 const GROUND_ITEM_Y: float = 615.0
 const MIN_ITEM_DISTANCE: float = 125.0
 
-# Pontos no topo das plataformas criadas em _build_platforms().
-# Os ingredientes aparecem sobre o chão ou sobre estas plataformas, em locais
-# que o Narak consegue alcançar durante o percurso.
-const PLATFORM_SPAWN_POINTS: Array[Vector2] = [
-	Vector2(280, 560), Vector2(730, 535), Vector2(1180, 510),
-	Vector2(1630, 485), Vector2(2080, 460)
-]
-
 @onready var narak: CharacterBody2D = get_node_or_null("Narak") as CharacterBody2D
 @onready var recipe_panel: PanelContainer = get_node_or_null("HUD/RecipePanel") as PanelContainer
 @onready var recipe_label: Label = get_node_or_null("HUD/RecipePanel/RecipeContent/RecipeLabel") as Label
@@ -97,12 +89,20 @@ func _load_stage_data() -> void:
 
 	# RecipePreview deve preparar o estado antes de trocar para esta cena.
 	# Só preservamos os dados quando pertencem à fase que está sendo aberta.
+	var expected_targets: Array[String] = []
+	for target_value in targets_value:
+		expected_targets.append(str(target_value))
+
 	var recipe_is_ready: bool = (
 		GameState.current_level == stage_id
-		and GameState.recipe_ids.size() == GameState.SLOTS
+		and GameState.recipe_ids == expected_targets
+		and GameState.collected_ids.is_empty()
+		and GameState.correct_count == 0
+		and GameState.wrong_count == 0
+		and GameState.score == 0
 	)
 	if not recipe_is_ready:
-		GameState.start_level(stage_id, targets_value)
+		GameState.start_level(stage_id, expected_targets)
 
 
 func _start_collection() -> void:
@@ -150,42 +150,22 @@ func _spawn_collectibles() -> void:
 
 
 func _generate_spawn_positions(amount: int) -> Array[Vector2]:
-	var candidates: Array[Vector2] = []
-
-	# Muitos pontos possíveis no chão garantem distribuição ao longo de todo o mapa.
-	for index in range(42):
-		candidates.append(Vector2(randf_range(260.0, 2480.0), GROUND_ITEM_Y))
-
-	# Também há pontos nas plataformas, sempre um pouco acima da superfície.
-	for platform_point in PLATFORM_SPAWN_POINTS:
-		candidates.append(Vector2(
-			platform_point.x + randf_range(-28.0, 28.0),
-			platform_point.y - 42.0
-		))
-
-	candidates.shuffle()
 	var selected: Array[Vector2] = []
-	for candidate in candidates:
-		var has_enough_space: bool = true
-		for chosen_position in selected:
-			if candidate.distance_to(chosen_position) < MIN_ITEM_DISTANCE:
-				has_enough_space = false
-				break
-		if has_enough_space:
-			selected.append(candidate)
-		if selected.size() >= amount:
-			break
+	if amount <= 0:
+		return selected
 
-	# Reserva de segurança: mesmo com uma combinação aleatória muito próxima,
-	# todos os 10 ingredientes recebem uma posição no chão.
-	var fallback_x: float = 300.0
-	while selected.size() < amount:
-		var fallback_position := Vector2(fallback_x, GROUND_ITEM_Y)
-		selected.append(fallback_position)
-		fallback_x += 210.0
+	const MIN_X: float = 160.0
+	const MAX_X: float = 2400.0
+	var spacing: float = (MAX_X - MIN_X) / float(maxi(amount - 1, 1))
+	var jitter: float = minf(40.0, spacing * 0.2)
 
+	for index in range(amount):
+		var base_x: float = MIN_X if amount == 1 else MIN_X + spacing * float(index)
+		var random_x: float = clampf(base_x + randf_range(-jitter, jitter), MIN_X, MAX_X)
+		selected.append(Vector2(random_x, GROUND_ITEM_Y))
+
+	selected.shuffle()
 	return selected
-
 
 func _create_collectible(ingredient_id: String, world_position: Vector2) -> void:
 	var ingredient_data: Variant = _catalog.get(ingredient_id, {})

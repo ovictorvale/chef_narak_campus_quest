@@ -41,5 +41,3 @@ func _on_body_entered(body: Node2D) -> void:
 	set_deferred("monitorable", false)
 
 	collected.emit(ingredient_id, self)
-
-	call_deferred("queue_free")
