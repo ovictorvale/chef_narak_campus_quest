@@ -106,6 +106,34 @@ func is_approved() -> bool:
 	return get_accuracy_percent() >= APPROVAL_PERCENT
 
 
+## Id do bloco que vem depois de `level_id` (ordem de RECIPES_BY_STAGE).
+## Devolve "" se `level_id` for o último bloco ou não existir.
+func get_next_level_id(level_id: String) -> String:
+	var order: Array = RECIPES_BY_STAGE.keys()
+	var index: int = order.find(level_id)
+	if index == -1 or index + 1 >= order.size():
+		return ""
+	return order[index + 1]
+
+
+## Sucesso: libera o bloco seguinte ao `current_level` (pode chamar mais de
+## uma vez, só libera uma vez). Devolve o id liberado, ou "" se não liberou nada.
+func unlock_next_level() -> String:
+	var next_id: String = get_next_level_id(current_level)
+	if next_id.is_empty() or next_id in unlocked_levels:
+		return ""
+	unlocked_levels.append(next_id)
+	return next_id
+
+
+## Falha: prepara uma nova tentativa do MESMO bloco. Zera acertos, erros,
+## score e itens coletados; a receita volta a ser a do bloco.
+func restart_current_level() -> void:
+	if not RECIPES_BY_STAGE.has(current_level):
+		return
+	start_level(current_level, RECIPES_BY_STAGE[current_level])
+
+
 ## Só para testar a ResultScreen sem jogar uma partida.
 ## `hits` = quantos ingredientes corretos (0 a 5); o resto são erros.
 func load_preview_data(hits: int) -> void:
