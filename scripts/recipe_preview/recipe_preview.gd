@@ -46,7 +46,7 @@ func _process(_delta: float) -> void:
 
 func _on_countdown_timer_timeout() -> void:
 	timer_label.text = "00:00"
-	print("Time's up! Transition to Collection Stage in the future...")
+	get_tree().change_scene_to_file("res://scenes/collection_stage/CollectionLevel.tscn")
 
 # Função que recebe os dados dinâmicos e atualiza os Cards
 func setup_recipe(block_id: String, recipe_ids: Array) -> void:

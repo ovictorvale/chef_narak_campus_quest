@@ -36,6 +36,10 @@ func _ready() -> void:
 	_hide_existing_platform_nodes(self)
 	_build_environment()
 	# RecipePreview já realizou a memorização; iniciar diretamente a coleta.
+	if recipe_label != null:
+		recipe_label.text = ""
+	if countdown_label != null:
+		countdown_label.text = ""
 	if recipe_panel != null:
 		recipe_panel.hide()
 	_start_collection()
