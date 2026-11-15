@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://w5olxkyaydkh" path="res://assets/map/marcador_lock.png" id="4_1gjp0"]
 
 [sub_resource type="Curve2D" id="Curve2D_1gjp0"]
-bake_interval = 357.91
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 299, 269, 0, 0, 0, 0, 364.90164, 317.11703, 0, 0, 0, 0, 443.59018, 242.14894, 0, 0, 0, 0, 574.40985, 234.74467, 0, 0, 0, 0, 704.246, 239.37234, 0, 0, 0, 0, 783, 296, 0, 0, 0, 0, 854.73773, 335.62766)
 }
