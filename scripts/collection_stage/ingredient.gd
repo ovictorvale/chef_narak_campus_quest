@@ -35,6 +35,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is CharacterBody2D:
 		return
 
+	var narak: Node = get_tree().current_scene.get_node_or_null("Narak")
+	if body != narak:
+		return
+
 	_already_collected = true
 
 	set_deferred("monitoring", false)
