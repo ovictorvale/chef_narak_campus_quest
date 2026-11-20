@@ -237,13 +237,17 @@ func _finish_collection() -> void:
 
 	_update_slots()
 
+	# Mantém o feedback da quinta escolha visível antes da conclusão.
+	await get_tree().create_timer(1.2).timeout
+
+	# Mensagem neutra: a aprovação depende do resultado de Accuracy.
 	if status_label != null:
-		status_label.text = "✓ Collection complete! Loading results..."
+		status_label.text = "All choices completed! Loading results..."
 
 	if help_label != null:
-		help_label.text = "Your results are ready."
+		help_label.text = "Check your results."
 
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.6).timeout
 
 	if is_inside_tree():
 		var change_error: Error = get_tree().change_scene_to_file(RESULT_SCREEN_SCENE)
