@@ -4,6 +4,7 @@ extends Node2D
 const RECIPE_FILE: String = "res://data/recipes_gdd14.json"
 const DEFAULT_STAGE: String = "bloco_m"
 const INGREDIENT_SCENE: PackedScene = preload("res://scenes/collection_stage/Ingredient.tscn")
+const RESULT_SCREEN_SCENE: String = "res://scenes/result_screen/ResultScreen.tscn"
 const GROUND_ITEM_Y: float = 615.0
 const MIN_ITEM_DISTANCE: float = 125.0
 
@@ -203,14 +204,16 @@ func _on_ingredient_collected(ingredient_id: String, item: Area2D) -> void:
 	if not _collecting or _phase_finished or GameState.is_collection_full():
 		return
 
-	# O ID é enviado pelo ingrediente; GameState decide se é alvo ou distrator.
 	var was_correct: bool = GameState.register_collection(ingredient_id)
 	item.queue_free()
 	_collectible_nodes.erase(item)
 	_update_slots()
 
 	if status_label != null:
-		status_label.text = "Correct ingredient!" if was_correct else "Not on the recipe — keep going!"
+		if was_correct:
+			status_label.text = "✓ Correct ingredient! +10 points"
+		else:
+			status_label.text = "✗ Incorrect ingredient! -5 points"
 
 	if GameState.is_collection_full():
 		_finish_collection()
@@ -220,20 +223,36 @@ func _finish_collection() -> void:
 	if _phase_finished:
 		return
 
-	# Marca a fase como concluída antes de alterar _collecting.
-	# Assim, o timer zerado não consegue iniciar a coleta novamente.
 	_phase_finished = true
 	_collecting = false
+	_set_narak_controls_enabled(false)
+
 	for item in _collectible_nodes:
 		if is_instance_valid(item):
 			item.queue_free()
 	_collectible_nodes.clear()
 
+	if recipe_panel != null:
+		recipe_panel.hide()
+
+	_update_slots()
+
+	# Mantém o feedback da quinta escolha visível antes da conclusão.
+	await get_tree().create_timer(1.2).timeout
+
+	# Mensagem neutra: a aprovação depende do resultado de Accuracy.
 	if status_label != null:
-		var result_text: String = "Approved!" if GameState.is_approved() else "Try again!"
-		status_label.text = "Accuracy: %d%%  •  %s" % [GameState.get_accuracy_percent(), result_text]
+		status_label.text = "All choices completed! Loading results..."
+
 	if help_label != null:
-		help_label.text = "Collection complete — 4/5 correct is required."
+		help_label.text = "Check your results."
+
+	await get_tree().create_timer(0.6).timeout
+
+	if is_inside_tree():
+		var change_error: Error = get_tree().change_scene_to_file(RESULT_SCREEN_SCENE)
+		if change_error != OK:
+			push_error("CollectionLevel: não foi possível abrir ResultScreen: " + str(change_error))
 
 
 func _update_slots() -> void:
