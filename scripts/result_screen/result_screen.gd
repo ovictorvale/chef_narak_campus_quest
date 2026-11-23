@@ -1,7 +1,7 @@
+
 extends Control
 
-## Se a cena rodar sozinha (F6) sem partida em andamento, usa dados de teste.
-## Mude este valor no Inspetor: 3 = 3/5 (reprova), 4 = 4/5 (aprova).
+## Dados simulados para testar a cena isoladamente com F6.
 @export_range(0, 5) var preview_hits: int = 4
 
 const RECIPE_PREVIEW_SCENE := "res://scenes/recipe_preview/RecipePreview.tscn"
@@ -20,37 +20,68 @@ const DEFEAT_COLOR := Color(0.4, 0.15, 0.15)
 
 
 func _ready() -> void:
-	if GameState.recipe_ids.is_empty():
+	# Identifica execucao isolada da ResultScreen (F6).
+	var is_preview_mode: bool = GameState.recipe_ids.is_empty()
+
+	if is_preview_mode:
 		GameState.load_preview_data(preview_hits)
-	var approved := GameState.is_approved()
-	if approved:
-		# Vitória: o próximo bloco fica liberado para o CampusMap.
-		GameState.unlock_next_level()
+
+	var approved: bool = GameState.is_approved()
+
+	if approved and not is_preview_mode:
+		# Registra o bloco concluido, desbloqueia o proximo
+		# e salva automaticamente em user://progress.json.
+		var saved_successfully: bool = GameState.record_victory()
+
+		if not saved_successfully:
+			push_warning(
+				"ResultScreen: nao foi possivel salvar o progresso."
+			)
+
 	_show_result(approved)
 
 
 func _show_result(approved: bool) -> void:
 	background.color = VICTORY_COLOR if approved else DEFEAT_COLOR
-	title_label.text = "Recipe Complete!" if approved else "Try Again!"
-	hits_label.text = "Correct: %d / %d" % [GameState.correct_count, GameState.recipe_ids.size()]
+
+	title_label.text = (
+		"Recipe Complete!" if approved else "Try Again!"
+	)
+
+	hits_label.text = "Correct: %d / %d" % [
+		GameState.correct_count,
+		GameState.recipe_ids.size()
+	]
+
 	accuracy_label.text = "Accuracy: %d%% (minimum %d%%)" % [
 		GameState.get_accuracy_percent(),
-		GameState.APPROVAL_PERCENT,
+		GameState.APPROVAL_PERCENT
 	]
+
 	score_label.text = "Score: %d" % GameState.score
 
-	# Vitória: só Return to Map. Derrota: só Retry (repete a mesma receita).
+	# Vitoria: Return to Map.
+	# Derrota: Retry.
 	map_button.visible = approved
 	retry_button.visible = not approved
-	var main_button: Button = map_button if approved else retry_button
+
+	var main_button: Button = (
+		map_button if approved else retry_button
+	)
+
 	main_button.grab_focus.call_deferred()
 
 
 func _on_retry_button_pressed() -> void:
-	# Zera contadores e itens coletados e volta à RecipePreview do mesmo bloco.
+	# Reinicia a mesma fase, sem perder o progresso salvo.
 	GameState.restart_current_level()
-	get_tree().change_scene_to_file(RECIPE_PREVIEW_SCENE)
+
+	get_tree().change_scene_to_file(
+		RECIPE_PREVIEW_SCENE
+	)
 
 
 func _on_map_button_pressed() -> void:
-	get_tree().change_scene_to_file(CAMPUS_MAP_SCENE)
+	get_tree().change_scene_to_file(
+		CAMPUS_MAP_SCENE
+	)

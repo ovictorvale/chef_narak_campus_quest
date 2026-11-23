@@ -1,7 +1,7 @@
 
 extends Control
 
-# Ordem oficial de progressão dos blocos.
+# Ordem oficial de progressao dos blocos.
 const STAGE_ORDER = [
 	"bloco_m",
 	"bloco_t",
@@ -39,7 +39,7 @@ var _previous_x: float = 0.0
 
 
 func _ready() -> void:
-	# Atualiza os indicadores e bloqueios dos quatro blocos.
+	# Atualiza os indicadores e bloqueios.
 	_configure_block(block_m_button, "bloco_m")
 	_configure_block(block_t_button, "bloco_t")
 	_configure_block(block_h_button, "bloco_h")
@@ -54,7 +54,7 @@ func _ready() -> void:
 	narak_sprite.skew = 0.0
 	narak_sprite.visible = false
 
-	# Verifica se alguma vitoria gerou uma nova transicao.
+	# Verifica se alguma vitoria gerou uma transicao.
 	_check_pending_transition()
 
 
@@ -62,21 +62,19 @@ func _process(_delta: float) -> void:
 	if not _is_moving:
 		return
 
-	# Acompanha a direcao horizontal da caminhada.
 	var current_x: float = narak_sprite.global_position.x
 	var movement_x: float = current_x - _previous_x
 
 	if absf(movement_x) > 0.15:
 		narak_sprite.flip_h = movement_x < 0.0
 
-	# Impede que o Narak fique inclinado.
 	narak_sprite.rotation = 0.0
-
 	_previous_x = current_x
 
 
 func _configure_block(button: Button, stage_id: String) -> void:
 	var unlocked: bool = stage_id in GameState.unlocked_levels
+	var completed: bool = stage_id in GameState.completed_levels
 	var status_icon: TextureRect = button.get_node("StatusIcon")
 
 	button.disabled = not unlocked
@@ -84,49 +82,39 @@ func _configure_block(button: Button, stage_id: String) -> void:
 	if not unlocked:
 		button.tooltip_text = "Locked"
 		status_icon.texture = ICON_LOCKED
-		return
 
-	# Um bloco anterior e considerado concluido
-	# quando o bloco seguinte ja foi desbloqueado.
-	var completed: bool = false
-	var stage_index: int = STAGE_ORDER.find(stage_id)
-
-	for i in range(stage_index + 1, STAGE_ORDER.size()):
-		if STAGE_ORDER[i] in GameState.unlocked_levels:
-			completed = true
-			break
-
-	if completed:
-		status_icon.texture = ICON_COMPLETED
+	elif completed:
+		# Sprint 4: consulta a conclusao salva no GameState.
+		# Funciona inclusive no ultimo bloco.
 		button.tooltip_text = "Completed"
+		status_icon.texture = ICON_COMPLETED
 
 	elif stage_id == GameState.current_level:
-		status_icon.texture = ICON_CURRENT
 		button.tooltip_text = "Current"
+		status_icon.texture = ICON_CURRENT
 
 	else:
-		status_icon.texture = ICON_AVAILABLE
 		button.tooltip_text = "Available"
+		status_icon.texture = ICON_AVAILABLE
 
-	button.pressed.connect(_on_stage_selected.bind(stage_id))
+	if unlocked:
+		button.pressed.connect(
+			_on_stage_selected.bind(stage_id)
+		)
 
 
 func _check_pending_transition() -> void:
-	# Consulta o bloco que acabou de ser desbloqueado.
 	var next_level: String = GameState.pending_map_transition
 
-	# Nenhuma progressao pendente: mapa abre normalmente.
 	if next_level.is_empty():
 		return
 
-	# Garante que o destino esteja realmente desbloqueado.
 	if next_level not in GameState.unlocked_levels:
 		push_warning(
 			"CampusMap: transicao pendente para bloco bloqueado."
 		)
 		return
 
-	# Identifica qual caminho corresponde ao novo bloco.
 	var selected_path: Path2D = _get_path_for_level(next_level)
 
 	if selected_path == null:
@@ -143,13 +131,11 @@ func _check_pending_transition() -> void:
 		push_warning("CampusMap: caminho sem comprimento.")
 		return
 
-	# Consome a transicao para evitar repeticoes futuras.
 	GameState.consume_pending_map_transition()
 
 	print("New block unlocked: ", next_level)
 	print("Starting map transition: ", selected_path.name)
 
-	# Inicia a animacao quando a cena estiver pronta.
 	_animate_route.call_deferred(selected_path)
 
 
@@ -181,7 +167,6 @@ func _animate_route(path: Path2D) -> void:
 
 	_is_moving = true
 
-	# Seleciona o seguidor correspondente ao caminho.
 	var follow: PathFollow2D = _get_follow_for_path(path)
 
 	follow.rotates = false
@@ -190,11 +175,9 @@ func _animate_route(path: Path2D) -> void:
 	follow.scale = Vector2.ONE
 	follow.progress_ratio = 0.0
 
-	# Reutiliza o mesmo Narak.
 	if narak_sprite.get_parent() != follow:
 		narak_sprite.reparent(follow, false)
 
-	# Mantem o personagem em pe e alinhado ao caminho.
 	narak_sprite.position = Vector2(0.0, -15.0)
 	narak_sprite.rotation = 0.0
 	narak_sprite.skew = 0.0
@@ -204,7 +187,6 @@ func _animate_route(path: Path2D) -> void:
 
 	_previous_x = narak_sprite.global_position.x
 
-	# Tempo baseado no comprimento do percurso.
 	var duration: float = path_length / maxf(narak_speed, 1.0)
 
 	var tween: Tween = create_tween()
@@ -218,7 +200,6 @@ func _animate_route(path: Path2D) -> void:
 
 	await tween.finished
 
-	# O Narak para quando chega ao novo bloco.
 	narak_sprite.rotation = 0.0
 	narak_sprite.play("idle")
 
@@ -228,11 +209,9 @@ func _animate_route(path: Path2D) -> void:
 
 
 func _get_follow_for_path(path: Path2D) -> PathFollow2D:
-	# Primeiro caminho utiliza o seguidor ja existente.
 	if path == path_m_to_t:
 		return original_follow
 
-	# Outros caminhos utilizam um seguidor temporario.
 	var follow: PathFollow2D = path.get_node_or_null(
 		"RuntimeNarakFollow"
 	) as PathFollow2D
@@ -246,7 +225,6 @@ func _get_follow_for_path(path: Path2D) -> PathFollow2D:
 
 
 func _on_stage_selected(stage_id: String) -> void:
-	# Bloqueia a selecao durante a animacao.
 	if _is_moving:
 		return
 
