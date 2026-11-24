@@ -134,6 +134,13 @@ func get_next_level_id(level_id: String) -> String:
 	return STAGE_ORDER[index + 1]
 
 
+# true se `level_id` (ou o bloco atual) e o ultimo bloco da progressao.
+func is_last_level(level_id: String = "") -> bool:
+	var id_to_check: String = current_level if level_id.is_empty() else level_id
+
+	return not id_to_check.is_empty() and id_to_check == STAGE_ORDER.back()
+
+
 func unlock_next_level() -> String:
 	var next_id: String = get_next_level_id(current_level)
 

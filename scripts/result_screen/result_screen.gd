@@ -4,8 +4,12 @@ extends Control
 ## Dados simulados para testar a cena isoladamente com F6.
 @export_range(0, 5) var preview_hits: int = 4
 
+## Bloco simulado no F6. Use "student_center" para ver o botao Finish.
+@export var preview_level: String = "bloco_m"
+
 const RECIPE_PREVIEW_SCENE := "res://scenes/recipe_preview/RecipePreview.tscn"
 const CAMPUS_MAP_SCENE := "res://scenes/campus_map/CampusMap.tscn"
+const ENDING_SCENE := "res://scenes/ending/Ending.tscn"
 
 const VICTORY_COLOR := Color(0.12, 0.35, 0.2)
 const DEFEAT_COLOR := Color(0.4, 0.15, 0.15)
@@ -25,6 +29,7 @@ func _ready() -> void:
 
 	if is_preview_mode:
 		GameState.load_preview_data(preview_hits)
+		GameState.current_level = preview_level
 
 	var approved: bool = GameState.is_approved()
 
@@ -65,6 +70,10 @@ func _show_result(approved: bool) -> void:
 	map_button.visible = approved
 	retry_button.visible = not approved
 
+	# Ultimo bloco concluido: o botao leva ao encerramento.
+	var is_ending: bool = approved and GameState.is_last_level()
+	map_button.text = "Finish" if is_ending else "Return to Map"
+
 	var main_button: Button = (
 		map_button if approved else retry_button
 	)
@@ -82,6 +91,8 @@ func _on_retry_button_pressed() -> void:
 
 
 func _on_map_button_pressed() -> void:
+	var is_ending: bool = GameState.is_approved() and GameState.is_last_level()
+
 	get_tree().change_scene_to_file(
-		CAMPUS_MAP_SCENE
+		ENDING_SCENE if is_ending else CAMPUS_MAP_SCENE
 	)
