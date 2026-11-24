@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ending/ending.gd" id="1_keyxa"]
+
+[node name="Ending" type="Control" unique_id=596918268]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_keyxa")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1219278262]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.12, 0.35, 0.2, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1205171640]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=422152974]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1783598153]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Congratulations!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Center/Content" unique_id=991094829]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "You cooked every recipe on the campus tour.
+Thanks for playing Chef Narak: Campus Quest!"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Content" unique_id=384016586]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CreditsButton" type="Button" parent="Center/Content/Buttons" unique_id=438971150]
+layout_mode = 2
+text = "View Credits"
+
+[node name="MapButton" type="Button" parent="Center/Content/Buttons" unique_id=1168117762]
+layout_mode = 2
+text = "Return to Map"
+
+[node name="MainMenuButton" type="Button" parent="Center/Content/Buttons" unique_id=379896330]
+layout_mode = 2
+text = "Main Menu"

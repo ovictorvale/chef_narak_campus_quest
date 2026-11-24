@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/credits/credits.gd" id="1_677rg"]
+
+[node name="Credits" type="Control" unique_id=2107109091]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_677rg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1802992879]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.22, 0.16, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1230196840]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=255196272]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1528249791]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="GameLabel" type="Label" parent="Center/Content" unique_id=29617958]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Chef Narak: Campus Quest"
+horizontal_alignment = 1
+
+[node name="CourseLabel" type="Label" parent="Center/Content" unique_id=13677796]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Computer Graphics course project"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Content" unique_id=695442265]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="Member1" type="VBoxContainer" parent="Center/Content" unique_id=1343763840]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Center/Content/Member1" unique_id=1746911294]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Felipe de Figueiredo Chaves Barbosa"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Content/Member1" unique_id=1278180888]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Collection Level, Narak and item generation"
+horizontal_alignment = 1
+
+[node name="Member2" type="VBoxContainer" parent="Center/Content" unique_id=1305885444]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Center/Content/Member2" unique_id=2039406688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Pedro Lucas Dias Freitas"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Content/Member2" unique_id=912070032]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Recipe Preview, recipe data and accessibility"
+horizontal_alignment = 1
+
+[node name="Member3" type="VBoxContainer" parent="Center/Content" unique_id=1548773821]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Center/Content/Member3" unique_id=571418464]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Tiago Pascoal Vieira"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Content/Member3" unique_id=1668891602]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Game State, Result Screen, pause menu and credits"
+horizontal_alignment = 1
+
+[node name="Member4" type="VBoxContainer" parent="Center/Content" unique_id=741318431]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Center/Content/Member4" unique_id=878069514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Victor Menezes do Vale"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Content/Member4" unique_id=529909049]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Main Menu, Campus Map, unlocking and save system"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Center/Content" unique_id=1934151082]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Content" unique_id=316859444]
+layout_mode = 2
+text = "Back to Menu"
