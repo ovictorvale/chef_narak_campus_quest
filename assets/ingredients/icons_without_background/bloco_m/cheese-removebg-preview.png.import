@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c00reksvvwbi5"
-path="res://.godot/imported/onion-removedbg-preview.png-07bbd248ea30e526900ac0f9b00fa15d.ctex"
+uid="uid://b6gj0ggo5vhps"
+path="res://.godot/imported/cheese-removebg-preview.png-4ecbc5be3614b51b3644e22f4d8abed7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/onion-removedbg-preview.png"
-dest_files=["res://.godot/imported/onion-removedbg-preview.png-07bbd248ea30e526900ac0f9b00fa15d.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/cheese-removebg-preview.png"
+dest_files=["res://.godot/imported/cheese-removebg-preview.png-4ecbc5be3614b51b3644e22f4d8abed7.ctex"]
 
 [params]
 

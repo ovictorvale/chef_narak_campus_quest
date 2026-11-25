@@ -147,7 +147,7 @@ func _spawn_collectibles() -> void:
 	for index in range(DISTRACTOR_COUNT):
 		ids.append(distractors[index])
 
-	# Embaralha os 8 itens (5 corretos + 3 distratores) e suas posições.
+	# Embaralha os 10 itens (5 corretos + 5 distratores) e suas posições.
 	ids.shuffle()
 	var spawn_positions: Array[Vector2] = _generate_spawn_positions(ids.size())
 	for index in range(mini(ids.size(), spawn_positions.size())):

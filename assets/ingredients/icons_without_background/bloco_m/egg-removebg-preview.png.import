@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7huavgy5phei"
-path="res://.godot/imported/carrot-removedbg-preview.png-69e53237a17c0b9945ef851455e166bb.ctex"
+uid="uid://dy2etsy77gqo1"
+path="res://.godot/imported/egg-removebg-preview.png-fe2b07071902575dd457f73bde58377c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/carrot-removedbg-preview.png"
-dest_files=["res://.godot/imported/carrot-removedbg-preview.png-69e53237a17c0b9945ef851455e166bb.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/egg-removebg-preview.png"
+dest_files=["res://.godot/imported/egg-removebg-preview.png-fe2b07071902575dd457f73bde58377c.ctex"]
 
 [params]
 
