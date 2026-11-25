@@ -1,4 +1,3 @@
-
 extends Node
 ## Estado compartilhado da partida (autoload).
 
@@ -20,11 +19,11 @@ const STAGE_ORDER = [
 
 const INGREDIENTS_DB = {
 	# Bloco M
-	"onion": {"name": "Onion", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png"},
-	"tomato": {"name": "Tomato", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png"},
-	"egg": {"name": "Egg", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/egg_without_background.png"},
-	"carrot": {"name": "Carrot", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png"},
-	"cheese": {"name": "Cheese", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png"},
+	"onion": {"name": "Onion", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/onion-removebg-preview.png"},
+	"tomato": {"name": "Tomato", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/tomato-removebg-preview.png"},
+	"egg": {"name": "Egg", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/egg-removebg-preview.png"},
+	"carrot": {"name": "Carrot", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/carrot-removebg-preview.png"},
+	"cheese": {"name": "Cheese", "sprite": "res://assets/ingredients/icons_without_background/bloco_m/cheese-removebg-preview.png"},
 
 	# Bloco T
 	"bread": {"name": "Bread", "sprite": "res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png"},

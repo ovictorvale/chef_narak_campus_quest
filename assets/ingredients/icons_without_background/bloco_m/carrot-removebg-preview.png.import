@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu0acm5eoah65"
-path="res://.godot/imported/tomato_without_background.png-55568def19b6bf5c90413bafbb0eaccd.ctex"
+uid="uid://7huavgy5phei"
+path="res://.godot/imported/carrot-removebg-preview.png-78d997b9c511d1f2c39559b759a70fa4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png"
-dest_files=["res://.godot/imported/tomato_without_background.png-55568def19b6bf5c90413bafbb0eaccd.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/carrot-removebg-preview.png"
+dest_files=["res://.godot/imported/carrot-removebg-preview.png-78d997b9c511d1f2c39559b759a70fa4.ctex"]
 
 [params]
 

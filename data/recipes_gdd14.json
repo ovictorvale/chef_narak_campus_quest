@@ -4,177 +4,177 @@
   "approval_accuracy_percent": 70,
   "collectible_slots": "equal_to_recipe_targets",
   "stages": [
-    {
-      "id": "bloco_m",
-      "display_name": "Bloco M",
-      "order": 1,
-      "target_ingredients": [
-        "onion",
-        "tomato",
-        "egg",
-        "carrot",
+	{
+	  "id": "bloco_m",
+	  "display_name": "Block M",
+	  "order": 1,
+	  "target_ingredients": [
+		"onion",
+		"tomato",
+		"egg",
+		"carrot",
         "cheese"
-      ]
-    },
-    {
-      "id": "bloco_t",
-      "display_name": "Bloco T",
-      "order": 2,
-      "target_ingredients": [
-        "bread",
-        "milk",
-        "chicken",
-        "potato",
+	  ]
+	},
+	{
+	  "id": "bloco_t",
+	  "display_name": "Block T",
+	  "order": 2,
+	  "target_ingredients": [
+		"bread",
+		"milk",
+		"chicken",
+		"potato",
         "rice"
-      ]
-    },
-    {
-      "id": "bloco_h",
-      "display_name": "Bloco H",
-      "order": 3,
-      "target_ingredients": [
-        "lettuce",
-        "cucumber",
-        "corn",
-        "beans",
+	  ]
+	},
+	{
+	  "id": "bloco_h",
+	  "display_name": "Block H",
+	  "order": 3,
+	  "target_ingredients": [
+		"lettuce",
+		"cucumber",
+		"corn",
+		"beans",
         "apple"
-      ]
-    },
-    {
-      "id": "student_center",
-      "display_name": "Student Center",
-      "order": 4,
-      "target_ingredients": [
-        "flour",
-        "butter",
-        "sugar",
-        "strawberry",
+	  ]
+	},
+	{
+	  "id": "student_center",
+	  "display_name": "Student Center",
+	  "order": 4,
+	  "target_ingredients": [
+		"flour",
+		"butter",
+		"sugar",
+		"strawberry",
         "chocolate"
-      ]
-    }
+	  ]
+	}
   ],
   "notes": "Os distratores devem ser escolhidos entre itens que nao pertencem a receita atual; nao usar cores que revelem a resposta. A receita fica oculta durante coleta.",
   "ingredient_catalog": {
-    "onion": {
-      "id": "onion",
-      "name_en": "Onion",
-      "icon": "res://assets/ingredients/icons/onion.png",
-      "card": "res://assets/ingredients/cards/onion.png"
-    },
-    "tomato": {
-      "id": "tomato",
-      "name_en": "Tomato",
-      "icon": "res://assets/ingredients/icons/tomato.png",
-      "card": "res://assets/ingredients/cards/tomato.png"
-    },
-    "egg": {
-      "id": "egg",
-      "name_en": "Egg",
-      "icon": "res://assets/ingredients/icons/egg.png",
-      "card": "res://assets/ingredients/cards/egg.png"
-    },
-    "carrot": {
-      "id": "carrot",
-      "name_en": "Carrot",
-      "icon": "res://assets/ingredients/icons/carrot.png",
-      "card": "res://assets/ingredients/cards/carrot.png"
-    },
-    "cheese": {
-      "id": "cheese",
-      "name_en": "Cheese",
-      "icon": "res://assets/ingredients/icons/cheese.png",
-      "card": "res://assets/ingredients/cards/cheese.png"
-    },
-    "bread": {
-      "id": "bread",
-      "name_en": "Bread",
-      "icon": "res://assets/ingredients/icons/bread.png",
-      "card": "res://assets/ingredients/cards/bread.png"
-    },
-    "milk": {
-      "id": "milk",
-      "name_en": "Milk",
-      "icon": "res://assets/ingredients/icons/milk.png",
-      "card": "res://assets/ingredients/cards/milk.png"
-    },
-    "chicken": {
-      "id": "chicken",
-      "name_en": "Chicken",
-      "icon": "res://assets/ingredients/icons/chicken.png",
-      "card": "res://assets/ingredients/cards/chicken.png"
-    },
-    "potato": {
-      "id": "potato",
-      "name_en": "Potato",
-      "icon": "res://assets/ingredients/icons/potato.png",
-      "card": "res://assets/ingredients/cards/potato.png"
-    },
-    "rice": {
-      "id": "rice",
-      "name_en": "Rice",
-      "icon": "res://assets/ingredients/icons/rice.png",
-      "card": "res://assets/ingredients/cards/rice.png"
-    },
-    "lettuce": {
-      "id": "lettuce",
-      "name_en": "Lettuce",
-      "icon": "res://assets/ingredients/icons/lettuce.png",
-      "card": "res://assets/ingredients/cards/lettuce.png"
-    },
-    "cucumber": {
-      "id": "cucumber",
-      "name_en": "Cucumber",
-      "icon": "res://assets/ingredients/icons/cucumber.png",
-      "card": "res://assets/ingredients/cards/cucumber.png"
-    },
-    "corn": {
-      "id": "corn",
-      "name_en": "Corn",
-      "icon": "res://assets/ingredients/icons/corn.png",
-      "card": "res://assets/ingredients/cards/corn.png"
-    },
-    "beans": {
-      "id": "beans",
-      "name_en": "Beans",
-      "icon": "res://assets/ingredients/icons/beans.png",
-      "card": "res://assets/ingredients/cards/beans.png"
-    },
-    "apple": {
-      "id": "apple",
-      "name_en": "Apple",
-      "icon": "res://assets/ingredients/icons/apple.png",
-      "card": "res://assets/ingredients/cards/apple.png"
-    },
-    "flour": {
-      "id": "flour",
-      "name_en": "Flour",
-      "icon": "res://assets/ingredients/icons/flour.png",
-      "card": "res://assets/ingredients/cards/flour.png"
-    },
-    "butter": {
-      "id": "butter",
-      "name_en": "Butter",
-      "icon": "res://assets/ingredients/icons/butter.png",
-      "card": "res://assets/ingredients/cards/butter.png"
-    },
-    "sugar": {
-      "id": "sugar",
-      "name_en": "Sugar",
-      "icon": "res://assets/ingredients/icons/sugar.png",
-      "card": "res://assets/ingredients/cards/sugar.png"
-    },
-    "strawberry": {
-      "id": "strawberry",
-      "name_en": "Strawberry",
-      "icon": "res://assets/ingredients/icons/strawberry.png",
-      "card": "res://assets/ingredients/cards/strawberry.png"
-    },
-    "chocolate": {
-      "id": "chocolate",
-      "name_en": "Chocolate",
-      "icon": "res://assets/ingredients/icons/chocolate.png",
-      "card": "res://assets/ingredients/cards/chocolate.png"
-    }
+	"onion": {
+	  "id": "onion",
+	  "name_en": "Onion",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_m/onion-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/onion.png"
+	},
+	"tomato": {
+	  "id": "tomato",
+	  "name_en": "Tomato",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_m/tomato-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/tomato.png"
+	},
+	"egg": {
+	  "id": "egg",
+	  "name_en": "Egg",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_m/egg-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/egg.png"
+	},
+	"carrot": {
+	  "id": "carrot",
+	  "name_en": "Carrot",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_m/carrot-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/carrot.png"
+	},
+	"cheese": {
+	  "id": "cheese",
+	  "name_en": "Cheese",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_m/cheese-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/cheese.png"
+	},
+	"bread": {
+	  "id": "bread",
+	  "name_en": "Bread",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_t/bread-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/bread.png"
+	},
+	"milk": {
+	  "id": "milk",
+	  "name_en": "Milk",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_t/milk-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/milk.png"
+	},
+	"chicken": {
+	  "id": "chicken",
+	  "name_en": "Chicken",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_t/chicken-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/chicken.png"
+	},
+	"potato": {
+	  "id": "potato",
+	  "name_en": "Potato",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_t/potato-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/potato.png"
+	},
+	"rice": {
+	  "id": "rice",
+	  "name_en": "Rice",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_t/rice-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/rice.png"
+	},
+	"lettuce": {
+	  "id": "lettuce",
+	  "name_en": "Lettuce",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_h/lettuce-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/lettuce.png"
+	},
+	"cucumber": {
+	  "id": "cucumber",
+	  "name_en": "Cucumber",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_h/cucumber-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/cucumber.png"
+	},
+	"corn": {
+	  "id": "corn",
+	  "name_en": "Corn",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_h/corn-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/corn.png"
+	},
+	"beans": {
+	  "id": "beans",
+	  "name_en": "Beans",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_h/beans-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/beans.png"
+	},
+	"apple": {
+	  "id": "apple",
+	  "name_en": "Apple",
+	  "icon": "res://assets/ingredients/icons_without_background/bloco_h/apple-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/apple.png"
+	},
+	"flour": {
+	  "id": "flour",
+	  "name_en": "Flour",
+	  "icon": "res://assets/ingredients/icons_without_background/student_center/flour-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/flour.png"
+	},
+	"butter": {
+	  "id": "butter",
+	  "name_en": "Butter",
+	  "icon": "res://assets/ingredients/icons_without_background/student_center/butter-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/butter.png"
+	},
+	"sugar": {
+	  "id": "sugar",
+	  "name_en": "Sugar",
+	  "icon": "res://assets/ingredients/icons_without_background/student_center/sugar-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/sugar.png"
+	},
+	"strawberry": {
+	  "id": "strawberry",
+	  "name_en": "Strawberry",
+	  "icon": "res://assets/ingredients/icons_without_background/student_center/strawberry-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/strawberry.png"
+	},
+	"chocolate": {
+	  "id": "chocolate",
+	  "name_en": "Chocolate",
+	  "icon": "res://assets/ingredients/icons_without_background/student_center/chocolate-removebg-preview.png",
+	  "card": "res://assets/ingredients/cards/chocolate.png"
+	}
   },
   "spawn_distractor_rule": "select from ingredient_catalog excluding current stage target_ingredients; never distinguish by icon/color before collection"
 }
