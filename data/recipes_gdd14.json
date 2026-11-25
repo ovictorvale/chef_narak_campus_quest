@@ -6,7 +6,7 @@
   "stages": [
 	{
 	  "id": "bloco_m",
-	  "display_name": "Bloco M",
+	  "display_name": "Block M",
 	  "order": 1,
 	  "target_ingredients": [
 		"onion",
@@ -18,7 +18,7 @@
 	},
 	{
 	  "id": "bloco_t",
-	  "display_name": "Bloco T",
+	  "display_name": "Block T",
 	  "order": 2,
 	  "target_ingredients": [
 		"bread",
@@ -30,7 +30,7 @@
 	},
 	{
 	  "id": "bloco_h",
-	  "display_name": "Bloco H",
+	  "display_name": "Block H",
 	  "order": 3,
 	  "target_ingredients": [
 		"lettuce",
