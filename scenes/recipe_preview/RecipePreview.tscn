@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://b2s4adrc0arft" path="res://scripts/recipe_preview/recipe_preview.gd" id="1_jdbm8"]
 [ext_resource type="Texture2D" uid="uid://chj3a46iqj6c2" path="res://assets/backgrounds/bloco_M_1280x720.png" id="2_jdbm8"]
 [ext_resource type="Texture2D" uid="uid://bswwn242x22fx" path="res://assets/ingredients/table/pergaminho.png" id="3_sxwlk"]
-[ext_resource type="Texture2D" uid="uid://c00reksvvwbi5" path="res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png" id="4_jdbm8"]
-[ext_resource type="Texture2D" uid="uid://cu0acm5eoah65" path="res://assets/ingredients/icons_without_background/bloco_m/tomato_without_background.png" id="5_sxwlk"]
-[ext_resource type="Texture2D" uid="uid://dy2etsy77gqo1" path="res://assets/ingredients/icons_without_background/bloco_m/egg_without_background.png" id="6_upyca"]
-[ext_resource type="Texture2D" uid="uid://7huavgy5phei" path="res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png" id="7_sxwlk"]
-[ext_resource type="Texture2D" uid="uid://b6gj0ggo5vhps" path="res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png" id="8_upyca"]
+[ext_resource type="Texture2D" uid="uid://c00reksvvwbi5" path="res://assets/ingredients/icons_without_background/bloco_m/onion-removedbg-preview.png" id="4_jdbm8"]
+[ext_resource type="Texture2D" uid="uid://cu0acm5eoah65" path="res://assets/ingredients/icons_without_background/bloco_m/tomato-removedbg-preview.png" id="5_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://dy2etsy77gqo1" path="res://assets/ingredients/icons_without_background/bloco_m/egg-removedbg-preview.png" id="6_upyca"]
+[ext_resource type="Texture2D" uid="uid://7huavgy5phei" path="res://assets/ingredients/icons_without_background/bloco_m/carrot-removedbg-preview.png" id="7_sxwlk"]
+[ext_resource type="Texture2D" uid="uid://b6gj0ggo5vhps" path="res://assets/ingredients/icons_without_background/bloco_m/cheese-removedbg-preview.png" id="8_upyca"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nw41y"]
 bg_color = Color(0.23211065, 0.120248444, 0.0038182244, 1)

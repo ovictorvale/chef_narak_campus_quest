@@ -7,6 +7,7 @@ const INGREDIENT_SCENE: PackedScene = preload("res://scenes/collection_stage/Ing
 const RESULT_SCREEN_SCENE: String = "res://scenes/result_screen/ResultScreen.tscn"
 const GROUND_ITEM_Y: float = 615.0
 const MIN_ITEM_DISTANCE: float = 125.0
+const DISTRACTOR_COUNT: int = 5
 
 @onready var narak: CharacterBody2D = get_node_or_null("Narak") as CharacterBody2D
 @onready var recipe_panel: PanelContainer = get_node_or_null("HUD/RecipePanel") as PanelContainer
@@ -132,21 +133,27 @@ func _spawn_collectibles() -> void:
 	for catalog_key in _catalog.keys():
 		var ingredient_id: String = str(catalog_key)
 		if ingredient_id not in GameState.recipe_ids:
-			distractors.append(ingredient_id)
+			var item_data: Variant = _catalog.get(ingredient_id, {})
+			if item_data is Dictionary:
+				var icon_path: String = str(item_data.get("icon", ""))
+				if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+					distractors.append(ingredient_id)
 
-	if distractors.size() < GameState.SLOTS:
-		push_error("CollectionLevel: são necessários pelo menos 5 distratores no catálogo.")
+	if distractors.size() < DISTRACTOR_COUNT:
+		push_error("CollectionLevel: são necessários pelo menos %d distratores válidos no catálogo." % DISTRACTOR_COUNT)
 		return
 
 	distractors.shuffle()
-	for index in range(GameState.SLOTS):
+	for index in range(DISTRACTOR_COUNT):
 		ids.append(distractors[index])
 
-	# A ordem dos ingredientes e suas posições mudam a cada partida.
+	# Embaralha os 8 itens (5 corretos + 3 distratores) e suas posições.
 	ids.shuffle()
 	var spawn_positions: Array[Vector2] = _generate_spawn_positions(ids.size())
 	for index in range(mini(ids.size(), spawn_positions.size())):
 		_create_collectible(ids[index], spawn_positions[index])
+		
+	print("CollectionLevel [%s]: %d itens gerados -> %s" % [GameState.current_level, _collectible_nodes.size(), str(ids)])
 
 	if _collectible_nodes.is_empty():
 		if status_label != null:
@@ -155,36 +162,41 @@ func _spawn_collectibles() -> void:
 
 
 func _generate_spawn_positions(amount: int) -> Array[Vector2]:
-	var selected: Array[Vector2] = []
-	if amount <= 0:
-		return selected
+	var candidate_positions: Array[Vector2] = [
+		# 5 posições sobre as plataformas suspensas
+		Vector2(280.0, 524.0),
+		Vector2(730.0, 499.0),
+		Vector2(1180.0, 474.0),
+		Vector2(1630.0, 449.0),
+		Vector2(2080.0, 424.0),
+		# 5 posições no chão, nos vãos livres entre as plataformas
+		Vector2(505.0, GROUND_ITEM_Y),
+		Vector2(955.0, GROUND_ITEM_Y),
+		Vector2(1405.0, GROUND_ITEM_Y),
+		Vector2(1855.0, GROUND_ITEM_Y),
+		Vector2(2320.0, GROUND_ITEM_Y)
+	]
 
-	const MIN_X: float = 160.0
-	const MAX_X: float = 2400.0
-	var spacing: float = (MAX_X - MIN_X) / float(maxi(amount - 1, 1))
-	var jitter: float = minf(40.0, spacing * 0.2)
-
-	for index in range(amount):
-		var base_x: float = MIN_X if amount == 1 else MIN_X + spacing * float(index)
-		var random_x: float = clampf(base_x + randf_range(-jitter, jitter), MIN_X, MAX_X)
-		selected.append(Vector2(random_x, GROUND_ITEM_Y))
-
-	selected.shuffle()
-	return selected
+	candidate_positions.shuffle()
+	return candidate_positions.slice(0, mini(amount, candidate_positions.size()))
 
 func _create_collectible(ingredient_id: String, world_position: Vector2) -> void:
 	var ingredient_data: Variant = _catalog.get(ingredient_id, {})
-	if not (ingredient_data is Dictionary):
-		return
+	var icon_path: String = ""
+	if ingredient_data is Dictionary:
+		icon_path = str(ingredient_data.get("icon", ""))
 
-	var icon_path: String = str(ingredient_data.get("icon", ""))
 	if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
-		push_warning("CollectionLevel: ícone não encontrado para " + ingredient_id + ": " + icon_path)
+		if GameState.INGREDIENTS_DB.has(ingredient_id):
+			icon_path = str(GameState.INGREDIENTS_DB[ingredient_id].get("sprite", ""))
+
+	if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
+		push_error("CollectionLevel: ícone não encontrado para '%s': %s" % [ingredient_id, icon_path])
 		return
 
 	var texture: Texture2D = load(icon_path) as Texture2D
 	if texture == null:
-		push_warning("CollectionLevel: não foi possível carregar o ícone de " + ingredient_id)
+		push_error("CollectionLevel: falha ao carregar textura de '%s': %s" % [ingredient_id, icon_path])
 		return
 
 	var item := INGREDIENT_SCENE.instantiate() as CollectibleIngredient
@@ -194,11 +206,11 @@ func _create_collectible(ingredient_id: String, world_position: Vector2) -> void
 
 	item.name = "Ingredient_" + ingredient_id
 	item.position = world_position
+	item.z_index = 2
 	item.configure(ingredient_id, texture)
 	item.collected.connect(_on_ingredient_collected)
 	add_child(item)
 	_collectible_nodes.append(item)
-
 
 func _on_ingredient_collected(ingredient_id: String, item: Area2D) -> void:
 	if not _collecting or _phase_finished or GameState.is_collection_full():

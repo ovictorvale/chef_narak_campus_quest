@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6gj0ggo5vhps"
-path="res://.godot/imported/cheese_without_background.png-e6cab6f1d58f0f7927a6967108bf1918.ctex"
+path="res://.godot/imported/cheese-removedbg-preview.png-d8a6678b32b3aef0d0c7b17193dab172.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/cheese_without_background.png"
-dest_files=["res://.godot/imported/cheese_without_background.png-e6cab6f1d58f0f7927a6967108bf1918.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/cheese-removedbg-preview.png"
+dest_files=["res://.godot/imported/cheese-removedbg-preview.png-d8a6678b32b3aef0d0c7b17193dab172.ctex"]
 
 [params]
 
