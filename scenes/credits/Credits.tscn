@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/theme/chef_theme.tres" id="1_ymb2p"]
+[ext_resource type="Script" path="res://scripts/credits/credits.gd" id="2_kb4v8"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/menu_1280x720.png" id="3_yudwt"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo/chef_narak_logo.png" id="4_t6k7w"]
+
+[node name="Credits" type="Control" unique_id=1161860925]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_ymb2p")
+script = ExtResource("2_kb4v8")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=322175765]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_yudwt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background" type="ColorRect" parent="." unique_id=789361318]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1865416434]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1262354179]
+layout_mode = 2
+theme_type_variation = &"NavyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=305050246]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1721503662]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Logo" type="TextureRect" parent="Center/Panel/Margin/Content" unique_id=602285694]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+texture = ExtResource("4_t6k7w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/Content" unique_id=674957961]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="CourseLabel" type="Label" parent="Center/Panel/Margin/Content" unique_id=703963427]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Computer Graphics course project"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Panel/Margin/Content" unique_id=1043818239]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Member1" type="VBoxContainer" parent="Center/Panel/Margin/Content" unique_id=741332213]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Content/Member1" unique_id=604813098]
+layout_mode = 2
+text = "Felipe de Figueiredo Chaves Barbosa"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Panel/Margin/Content/Member1" unique_id=1975005509]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Collection Level, Narak and item generation"
+horizontal_alignment = 1
+
+[node name="Member2" type="VBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1162301899]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Content/Member2" unique_id=1736713609]
+layout_mode = 2
+text = "Pedro Lucas Dias Freitas"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Panel/Margin/Content/Member2" unique_id=1936334768]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Recipe Preview, recipe data and accessibility"
+horizontal_alignment = 1
+
+[node name="Member3" type="VBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1890428022]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Content/Member3" unique_id=792140223]
+layout_mode = 2
+text = "Tiago Pascoal Vieira"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Panel/Margin/Content/Member3" unique_id=1228739084]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Game State, Result Screen, pause menu and credits"
+horizontal_alignment = 1
+
+[node name="Member4" type="VBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1713805078]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Margin/Content/Member4" unique_id=325016416]
+layout_mode = 2
+text = "Victor Menezes do Vale"
+horizontal_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="Center/Panel/Margin/Content/Member4" unique_id=1236949791]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Main Menu, Campus Map, unlocking and save system"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Center/Panel/Margin/Content" unique_id=1286567742]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/Content" unique_id=1905188521]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+text = "Back to Menu"

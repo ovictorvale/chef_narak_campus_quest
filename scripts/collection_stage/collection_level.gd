@@ -512,7 +512,7 @@ func _add_art_platform(asset_name: String, surface_position: Vector2, art_scale:
 	var platform_width: float = float(texture.get_width()) * art_scale * 0.88
 	shape.size = Vector2(maxf(platform_width, 90.0), 16.0)
 
-	collision.position.y = 12.0
+	collision.position.y = 8.0
 	collision.shape = shape
 	body.add_child(collision)
 

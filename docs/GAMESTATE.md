@@ -3,7 +3,7 @@
 
 Autoload em `scripts/autoload/GameState.gd`, acessível de qualquer cena pelo nome `GameState`.
 
-Referência: GDD v1.4. Issues #4 (Sprint 1), #8 (Sprint 2), #12 (Sprint 3) e #13 (Sprint 4).
+Referência: GDD v1.4. Issues #4 (Sprint 1), #8 (Sprint 2), #12 (Sprint 3), #13 e #16 (Sprint 4).
 
 ## Variáveis
 
@@ -30,6 +30,7 @@ Referência: GDD v1.4. Issues #4 (Sprint 1), #8 (Sprint 2), #12 (Sprint 3) e #13
 | `is_approved()` | Verifica se a Accuracy é de pelo menos 70% |
 | `restart_current_level()` | Reinicia a tentativa do bloco atual |
 | `get_next_level_id(level_id)` | Identifica o próximo bloco da progressão |
+| `is_last_level(level_id)` | Informa se o bloco (ou, sem argumento, o bloco atual) é o último da progressão; a ResultScreen usa para abrir o encerramento |
 | `unlock_next_level()` | Desbloqueia o próximo bloco, sem duplicá-lo |
 | `consume_pending_map_transition()` | Consome a animação pendente do mapa |
 | `record_victory()` | Registra a conclusão, desbloqueia o próximo bloco e salva o progresso |
@@ -211,3 +212,11 @@ Não há integração com armazenamento em nuvem ou contas de usuário.
 O formato do salvamento corresponde à versão 1, conforme documentado em `docs/SAVE_PROGRESS.md`.
 
 O sistema mantém as regras definidas no GDD v1.4.
+
+## Encerramento do jogo (Sprint 4, #16)
+
+Quando o jogador é aprovado no último bloco (`student_center`), a ResultScreen mostra o botão **Finish** no lugar de **Return to Map**, e ele abre a cena `Ending`.
+
+A decisão usa `GameState.is_approved()` e `GameState.is_last_level()`. O menu de pausa, a tela de créditos e o encerramento estão descritos em `docs/PAUSE_CREDITS.md`.
+
+Para testar sem jogar os quatro blocos, abra `ResultScreen.tscn`, defina `Preview Level` como `student_center` e `Preview Hits` como `4` e execute com F6.
