@@ -5,9 +5,9 @@ const CREDITS_SCENE := "res://scenes/credits/Credits.tscn"
 const CAMPUS_MAP_SCENE := "res://scenes/campus_map/CampusMap.tscn"
 const MAIN_MENU_SCENE := "res://scenes/main_menu/MainMenu.tscn"
 
-@onready var credits_button: Button = $Center/Content/Buttons/CreditsButton
-@onready var map_button: Button = $Center/Content/Buttons/MapButton
-@onready var menu_button: Button = $Center/Content/Buttons/MainMenuButton
+@onready var credits_button: Button = $Center/Panel/Margin/Content/Buttons/CreditsButton
+@onready var map_button: Button = $Center/Panel/Margin/Content/Buttons/MapButton
+@onready var menu_button: Button = $Center/Panel/Margin/Content/Buttons/MainMenuButton
 
 
 func _ready() -> void:

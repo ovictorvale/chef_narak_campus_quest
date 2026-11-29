@@ -5,8 +5,13 @@ extends CanvasLayer
 const RECIPE_PREVIEW_SCENE := "res://scenes/recipe_preview/RecipePreview.tscn"
 const COLLECTION_SCENE := "res://scenes/collection_stage/CollectionLevel.tscn"
 const CAMPUS_MAP_SCENE := "res://scenes/campus_map/CampusMap.tscn"
+# Fundo da pausa: translucido no jogo; opaco na memorizacao, para que a
+# receita nao fique visivel com o cronometro parado.
+const DIM_GAME := Color(0.0, 0.0, 0.0, 0.65)
+const DIM_OPAQUE := Color(0.04, 0.09, 0.16, 1.0)
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/options/OptionsPanel.tscn")
 
+@onready var dim: ColorRect = $Dim
 @onready var center: CenterContainer = $Center
 @onready var resume_button: Button = $Center/Panel/Margin/Content/ResumeButton
 @onready var restart_button: Button = $Center/Panel/Margin/Content/RestartButton
@@ -51,6 +56,7 @@ func pause() -> void:
 	if not _is_pausable_scene():
 		return
 	get_tree().paused = true
+	dim.color = DIM_OPAQUE if _is_preview_scene() else DIM_GAME
 	center.visible = true
 	visible = true
 	resume_button.grab_focus()
@@ -60,6 +66,11 @@ func resume() -> void:
 	visible = false
 	_close_options()
 	get_tree().paused = false
+
+
+func _is_preview_scene() -> bool:
+	var scene: Node = get_tree().current_scene
+	return scene != null and scene.scene_file_path == RECIPE_PREVIEW_SCENE
 
 
 func _is_pausable_scene() -> bool:

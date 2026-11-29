@@ -29,6 +29,7 @@
 - O menu usa `process_mode = Always`, por isso continua respondendo com o jogo pausado.
 - **Restart Level** chama `GameState.restart_current_level()` e abre a RecipePreview do mesmo bloco.
 - Se a cena mudar com o jogo pausado (por exemplo, o fim da coleta), a pausa é solta automaticamente, para não deixar a próxima tela congelada.
+- Na RecipePreview o fundo da pausa é **opaco**, para a receita não ficar visível com o cronômetro parado. Na coleta o fundo é translúcido.
 
 ## Options
 
@@ -49,6 +50,13 @@
 
 - Cena `scenes/ending/Ending.tscn`, aberta pelo botão **Finish** da ResultScreen depois de aprovação no `student_center`.
 - Oferece acesso aos créditos, ao mapa e ao menu inicial.
+
+## Aparência
+
+- Todas as telas criadas nesta sprint (PauseMenu, Options, Credits, Ending e ResultScreen) usam os assets do projeto: fundos de `assets/backgrounds`, painéis e botões de `assets/ui`, logo e os personagens Narak e Ema.
+- O estilo fica em um tema compartilhado, `assets/ui/theme/chef_theme.tres`, com botões verde (principal), marrom, azul e vermelho, painéis de madeira e azul-marinho e títulos amarelos.
+- Para usar o mesmo visual em outra tela: aplique o tema no nó raiz (`Theme` no Inspetor) e escolha o estilo em **Theme Type Variation** (por exemplo `BrownButton`, `TitleLabel`, `NavyPanel`).
+- A ResultScreen mostra o Narak comemorando na vitória (`cheer`) e caído na derrota (`fail`), com um fundo tingido de verde ou vermelho. O Ending mostra o Narak e a Ema comemorando.
 
 ## Como testar
 

@@ -1,56 +1,113 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ending/ending.gd" id="1_keyxa"]
+[ext_resource type="Theme" path="res://assets/ui/theme/chef_theme.tres" id="1_okwo7"]
+[ext_resource type="Script" path="res://scripts/ending/ending.gd" id="2_mmkxx"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/student_center_1280x720.png" id="3_yyrwn"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/narak/narak_animations.tres" id="4_gv6q3"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ema/ema_animations.tres" id="5_do6wj"]
 
-[node name="Ending" type="Control" unique_id=596918268]
+[node name="Ending" type="Control" unique_id=1105381670]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_keyxa")
+theme = ExtResource("1_okwo7")
+script = ExtResource("2_mmkxx")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1219278262]
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=1806697205]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.12, 0.35, 0.2, 1)
+texture = ExtResource("3_yyrwn")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1205171640]
+[node name="Background" type="ColorRect" parent="." unique_id=1901395089]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1710503999]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Content" type="VBoxContainer" parent="Center" unique_id=422152974]
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=149361013]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_type_variation = &"NavyPanel"
 
-[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1783598153]
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=1178435185]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=1717675453]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/Content" unique_id=1023485831]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
 text = "Congratulations!"
 horizontal_alignment = 1
 
-[node name="MessageLabel" type="Label" parent="Center/Content" unique_id=991094829]
+[node name="Characters" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=827000742]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="NarakHolder" type="Control" parent="Center/Panel/Margin/Content/Characters" unique_id=1670872255]
+custom_minimum_size = Vector2(200, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="NarakSprite" type="AnimatedSprite2D" parent="Center/Panel/Margin/Content/Characters/NarakHolder" unique_id=946238175]
+position = Vector2(100, 80)
+scale = Vector2(0.7, 0.7)
+sprite_frames = ExtResource("4_gv6q3")
+animation = &"cheer"
+autoplay = "cheer"
+
+[node name="EmaHolder" type="Control" parent="Center/Panel/Margin/Content/Characters" unique_id=1116568865]
+custom_minimum_size = Vector2(170, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="EmaSprite" type="AnimatedSprite2D" parent="Center/Panel/Margin/Content/Characters/EmaHolder" unique_id=531537561]
+position = Vector2(85, 80)
+scale = Vector2(0.85, 0.85)
+sprite_frames = ExtResource("5_do6wj")
+animation = &"cheer"
+autoplay = "cheer"
+
+[node name="MessageLabel" type="Label" parent="Center/Panel/Margin/Content" unique_id=932525115]
+layout_mode = 2
 text = "You cooked every recipe on the campus tour.
 Thanks for playing Chef Narak: Campus Quest!"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="Center/Content" unique_id=384016586]
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/Content" unique_id=1476438794]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="CreditsButton" type="Button" parent="Center/Content/Buttons" unique_id=438971150]
+[node name="CreditsButton" type="Button" parent="Center/Panel/Margin/Content/Buttons" unique_id=942151877]
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
+theme_type_variation = &"BlueButton"
 text = "View Credits"
 
-[node name="MapButton" type="Button" parent="Center/Content/Buttons" unique_id=1168117762]
+[node name="MapButton" type="Button" parent="Center/Panel/Margin/Content/Buttons" unique_id=1626129851]
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
 text = "Return to Map"
 
-[node name="MainMenuButton" type="Button" parent="Center/Content/Buttons" unique_id=379896330]
+[node name="MainMenuButton" type="Button" parent="Center/Panel/Margin/Content/Buttons" unique_id=1963074578]
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
+theme_type_variation = &"BrownButton"
 text = "Main Menu"

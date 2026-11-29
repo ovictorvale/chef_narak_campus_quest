@@ -11,16 +11,18 @@ const RECIPE_PREVIEW_SCENE := "res://scenes/recipe_preview/RecipePreview.tscn"
 const CAMPUS_MAP_SCENE := "res://scenes/campus_map/CampusMap.tscn"
 const ENDING_SCENE := "res://scenes/ending/Ending.tscn"
 
-const VICTORY_COLOR := Color(0.12, 0.35, 0.2)
-const DEFEAT_COLOR := Color(0.4, 0.15, 0.15)
+# Cores translucidas por cima da imagem de fundo.
+const VICTORY_COLOR := Color(0.10, 0.40, 0.18, 0.45)
+const DEFEAT_COLOR := Color(0.55, 0.12, 0.12, 0.50)
 
 @onready var background: ColorRect = $Background
-@onready var title_label: Label = $CenterContainer/Content/TitleLabel
-@onready var hits_label: Label = $CenterContainer/Content/HitsLabel
-@onready var accuracy_label: Label = $CenterContainer/Content/AccuracyLabel
-@onready var score_label: Label = $CenterContainer/Content/ScoreLabel
-@onready var retry_button: Button = $CenterContainer/Content/Buttons/RetryButton
-@onready var map_button: Button = $CenterContainer/Content/Buttons/MapButton
+@onready var title_label: Label = $CenterContainer/Panel/Margin/Content/TitleLabel
+@onready var hits_label: Label = $CenterContainer/Panel/Margin/Content/HitsLabel
+@onready var accuracy_label: Label = $CenterContainer/Panel/Margin/Content/AccuracyLabel
+@onready var score_label: Label = $CenterContainer/Panel/Margin/Content/ScoreLabel
+@onready var retry_button: Button = $CenterContainer/Panel/Margin/Content/Buttons/RetryButton
+@onready var map_button: Button = $CenterContainer/Panel/Margin/Content/Buttons/MapButton
+@onready var narak_sprite: AnimatedSprite2D = $CenterContainer/Panel/Margin/Content/NarakHolder/NarakSprite
 
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func _ready() -> void:
 
 func _show_result(approved: bool) -> void:
 	background.color = VICTORY_COLOR if approved else DEFEAT_COLOR
+	narak_sprite.play("cheer" if approved else "fail")
 
 	title_label.text = (
 		"Recipe Complete!" if approved else "Try Again!"

@@ -3,7 +3,7 @@ extends Control
 
 const MAIN_MENU_SCENE := "res://scenes/main_menu/MainMenu.tscn"
 
-@onready var back_button: Button = $Center/Content/BackButton
+@onready var back_button: Button = $Center/Panel/Margin/Content/BackButton
 
 
 func _ready() -> void:
