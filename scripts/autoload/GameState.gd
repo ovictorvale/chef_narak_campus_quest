@@ -6,9 +6,15 @@ const POINTS_PER_HIT := 10
 const POINTS_PER_MISS := -5
 const APPROVAL_PERCENT := 70
 
+const DEFAULT_MEMORIZATION_SECONDS: float = 10.0
+const EXTENDED_MEMORIZATION_SECONDS: float = 15.0
+
 # Sprint 4 - Issue #13: persistencia do progresso.
 const SAVE_PATH: String = "user://progress.json"
 const SAVE_VERSION: int = 1
+
+# Sprint 5: persistencia das opcoes de foco e acessibilidade.
+const SETTINGS_PATH: String = "user://settings.json"
 
 const STAGE_ORDER = [
 	"bloco_m",
@@ -65,6 +71,72 @@ var unlocked_levels: Array[String] = ["bloco_m"]
 var completed_levels: Array[String] = []
 
 var pending_map_transition: String = ""
+
+# Opcoes de foco e acessibilidade (Sprint 5)
+var extended_memorization_enabled: bool = false
+var large_text_enabled: bool = false
+var high_contrast_enabled: bool = false
+var reduce_animations_enabled: bool = false
+
+
+func _ready() -> void:
+	load_settings()
+
+
+# --------------------------------------------------
+# SPRINT 5 - OPCOES DE FOCO E ACESSIBILIDADE
+# --------------------------------------------------
+
+func get_memorization_seconds() -> float:
+	return EXTENDED_MEMORIZATION_SECONDS if extended_memorization_enabled else DEFAULT_MEMORIZATION_SECONDS
+
+
+func reset_accessibility_settings() -> void:
+	extended_memorization_enabled = false
+	large_text_enabled = false
+	high_contrast_enabled = false
+	reduce_animations_enabled = false
+	save_settings()
+
+
+func save_settings() -> bool:
+	var settings_data: Dictionary = {
+		"extended_memorization_enabled": extended_memorization_enabled,
+		"large_text_enabled": large_text_enabled,
+		"high_contrast_enabled": high_contrast_enabled,
+		"reduce_animations_enabled": reduce_animations_enabled
+	}
+
+	var file: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("GameState: falha ao salvar opcoes de acessibilidade.")
+		return false
+
+	file.store_string(JSON.stringify(settings_data, "\t"))
+	file.flush()
+	file.close()
+	return true
+
+
+func load_settings() -> bool:
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return false
+
+	var file: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.READ)
+	if file == null:
+		return false
+
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+
+	if not (parsed is Dictionary):
+		return false
+
+	extended_memorization_enabled = bool(parsed.get("extended_memorization_enabled", false))
+	large_text_enabled = bool(parsed.get("large_text_enabled", false))
+	high_contrast_enabled = bool(parsed.get("high_contrast_enabled", false))
+	reduce_animations_enabled = bool(parsed.get("reduce_animations_enabled", false))
+	return true
 
 
 # --------------------------------------------------
@@ -165,8 +237,6 @@ func restart_current_level() -> void:
 	start_level(current_level, RECIPES_BY_STAGE[current_level])
 
 
-# Registra uma vitoria real e salva o progresso.
-# Sera conectado a ResultScreen na proxima etapa.
 func record_victory() -> bool:
 	if not is_approved():
 		return false
@@ -186,7 +256,6 @@ func record_victory() -> bool:
 # SPRINT 4 - SALVAMENTO
 # --------------------------------------------------
 
-# Restaura o estado de uma partida nova.
 func reset_progress() -> void:
 	current_level = ""
 	recipe_ids.clear()
@@ -201,13 +270,11 @@ func reset_progress() -> void:
 	pending_map_transition = ""
 
 
-# Novo jogo substitui o progresso salvo anteriormente.
 func new_game() -> bool:
 	reset_progress()
 	return save_progress()
 
 
-# Salva somente os dados necessarios para a progressao.
 func save_progress() -> bool:
 	var save_data: Dictionary = {
 		"version": SAVE_VERSION,
@@ -234,7 +301,6 @@ func save_progress() -> bool:
 	return true
 
 
-# Carrega o progresso e rejeita arquivos invalidos.
 func load_progress() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return false
@@ -268,49 +334,31 @@ func load_progress() -> bool:
 		push_warning("GameState: versao de save nao suportada.")
 		return false
 
-	var saved_unlocked: Variant = parsed.get(
-		"unlocked_levels",
-		null
-	)
+	var saved_unlocked: Variant = parsed.get("unlocked_levels", null)
+	var saved_completed: Variant = parsed.get("completed_levels", null)
 
-	var saved_completed: Variant = parsed.get(
-		"completed_levels",
-		null
-	)
-
-	if not (saved_unlocked is Array):
-		push_warning("GameState: lista de blocos liberados invalida.")
-		return false
-
-	if not (saved_completed is Array):
-		push_warning("GameState: lista de blocos concluidos invalida.")
+	if not (saved_unlocked is Array) or not (saved_completed is Array):
+		push_warning("GameState: listas de progresso invalidas.")
 		return false
 
 	if not _is_valid_save(saved_unlocked, saved_completed):
 		push_warning("GameState: progressao inconsistente no save.")
 		return false
 
-	# O estado so e alterado depois de toda a validacao.
 	reset_progress()
 
 	unlocked_levels.assign(saved_unlocked)
 	completed_levels.assign(saved_completed)
-
-	# Carregar um jogo nao deve repetir animacoes antigas.
 	pending_map_transition = ""
-
-	# Seleciona como atual o ultimo bloco desbloqueado.
 	current_level = unlocked_levels.back()
 
 	return true
 
 
-# Valida a ordem dos blocos e evita desbloqueios indevidos.
 func _is_valid_save(
 	saved_unlocked: Array,
 	saved_completed: Array
 ) -> bool:
-
 	if saved_unlocked.is_empty():
 		return false
 
@@ -320,24 +368,18 @@ func _is_valid_save(
 	if saved_completed.size() > STAGE_ORDER.size():
 		return false
 
-	# Os blocos liberados devem seguir a ordem oficial.
 	for i in range(saved_unlocked.size()):
 		if not (saved_unlocked[i] is String):
 			return false
-
 		if saved_unlocked[i] != STAGE_ORDER[i]:
 			return false
 
-	# Os blocos concluidos tambem seguem a ordem oficial.
 	for i in range(saved_completed.size()):
 		if not (saved_completed[i] is String):
 			return false
-
 		if saved_completed[i] != STAGE_ORDER[i]:
 			return false
 
-	# Cada conclusao libera exatamente o proximo bloco.
-	# No ultimo bloco, nao existe uma quinta fase.
 	var expected_unlocked_count: int = mini(
 		saved_completed.size() + 1,
 		STAGE_ORDER.size()

@@ -1,4 +1,3 @@
-
 extends Control
 
 const CAMPUS_MAP_SCENE: String = "res://scenes/campus_map/CampusMap.tscn"
@@ -29,17 +28,32 @@ func _ready() -> void:
 			_on_button_focus_exited.bind(button)
 		)
 
+	_apply_accessibility_styles()
 	new_game_button.grab_focus.call_deferred()
 
 
 func _on_button_focus_entered(button: TextureButton) -> void:
 	var label: Label = button.get_node("Label")
-	label.text = "> " + label.text
+	if not label.text.begins_with("> "):
+		label.text = "> " + label.text
 
 
 func _on_button_focus_exited(button: TextureButton) -> void:
 	var label: Label = button.get_node("Label")
 	label.text = label.text.trim_prefix("> ")
+
+
+func _apply_accessibility_styles() -> void:
+	var font_size: int = 28 if GameState.large_text_enabled else 24
+	var outline_size: int = 6 if GameState.high_contrast_enabled else 2
+
+	for button in menu_buttons:
+		var label: Label = button.get_node_or_null("Label") as Label
+		if label != null:
+			label.add_theme_font_size_override("font_size", font_size)
+			label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+			label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 1.0))
+			label.add_theme_constant_override("outline_size", outline_size)
 
 
 # --------------------------------------------------
@@ -127,6 +141,7 @@ func _close_options() -> void:
 	_options_panel.queue_free()
 	_options_panel = null
 
+	_apply_accessibility_styles()
 	_set_menu_focusable(true)
 	options_button.grab_focus.call_deferred()
 
