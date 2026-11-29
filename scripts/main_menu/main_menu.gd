@@ -2,9 +2,14 @@
 extends Control
 
 const CAMPUS_MAP_SCENE: String = "res://scenes/campus_map/CampusMap.tscn"
+const CREDITS_SCENE: String = "res://scenes/credits/Credits.tscn"
+const OPTIONS_SCENE: PackedScene = preload("res://scenes/options/OptionsPanel.tscn")
 
 @onready var new_game_button: TextureButton = $MenuPanel/Buttons/NewGameButton
 @onready var info_dialog: AcceptDialog = $InfoDialog
+@onready var options_button: TextureButton = $MenuPanel/Buttons/OptionsButton
+
+var _options_panel: Control = null
 
 @onready var menu_buttons: Array[TextureButton] = [
 	$MenuPanel/Buttons/NewGameButton,
@@ -104,17 +109,37 @@ func _show_info(dialog_title: String, message: String) -> void:
 # --------------------------------------------------
 
 func _on_options_button_pressed() -> void:
-	_show_info(
-		"Options",
-		"This feature will be available soon!"
-	)
+	if _options_panel != null:
+		return
+
+	_options_panel = OPTIONS_SCENE.instantiate()
+	add_child(_options_panel)
+	_options_panel.closed.connect(_close_options)
+
+	# Enquanto as opcoes estao abertas, o menu de tras nao recebe foco.
+	_set_menu_focusable(false)
+
+
+func _close_options() -> void:
+	if _options_panel == null:
+		return
+
+	_options_panel.queue_free()
+	_options_panel = null
+
+	_set_menu_focusable(true)
+	options_button.grab_focus.call_deferred()
+
+
+func _set_menu_focusable(enabled: bool) -> void:
+	for button in menu_buttons:
+		button.focus_mode = (
+			Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+		)
 
 
 func _on_credits_button_pressed() -> void:
-	_show_info(
-		"Credits",
-		"This feature will be available soon!"
-	)
+	get_tree().change_scene_to_file(CREDITS_SCENE)
 
 
 func _on_exit_button_pressed() -> void:
