@@ -29,6 +29,9 @@ func set_controls_enabled(enabled: bool) -> void:
 		velocity = Vector2.ZERO
 		if animated_sprite != null and animated_sprite.sprite_frames != null and animated_sprite.sprite_frames.has_animation("idle"):
 			animated_sprite.play("idle")
+			if GameState.reduce_animations_enabled:
+				animated_sprite.stop()
+
 
 func _input(event: InputEvent) -> void:
 	if not _controls_enabled:
@@ -36,6 +39,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE or event.keycode == KEY_W or event.keycode == KEY_UP:
 			_jump_requested = true
+
 
 func _physics_process(delta: float) -> void:
 	if not _controls_enabled:
@@ -79,16 +83,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_animation(direction)
 
+
 func _update_animation(direction: float) -> void:
 	if not is_on_floor():
-		if animated_sprite.animation != "jump":
+		if animated_sprite.animation != "jump" or not animated_sprite.is_playing():
 			animated_sprite.play("jump")
 	elif absf(direction) < 0.01:
 		if animated_sprite.animation != "idle":
 			animated_sprite.play("idle")
+		if GameState.reduce_animations_enabled:
+			animated_sprite.stop()
 	elif Input.is_key_pressed(KEY_SHIFT):
-		if animated_sprite.animation != "run":
+		if animated_sprite.animation != "run" or not animated_sprite.is_playing():
 			animated_sprite.play("run")
 	else:
-		if animated_sprite.animation != "walk":
+		if animated_sprite.animation != "walk" or not animated_sprite.is_playing():
 			animated_sprite.play("walk")

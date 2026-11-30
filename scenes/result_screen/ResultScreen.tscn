@@ -1,63 +1,100 @@
 [gd_scene format=3 uid="uid://dqpurp5d5xa4a"]
 
-[ext_resource type="Script" uid="uid://cbjax51ds245w" path="res://scripts/result_screen/result_screen.gd" id="1_8f1ce"]
+[ext_resource type="Theme" uid="uid://b4o0h7wu0kb8v" path="res://assets/ui/theme/chef_theme.tres" id="1_e4qsg"]
+[ext_resource type="Script" uid="uid://cbjax51ds245w" path="res://scripts/result_screen/result_screen.gd" id="2_rwjaq"]
+[ext_resource type="Texture2D" uid="uid://dku85urd40f1u" path="res://assets/backgrounds/result_1280x720.png" id="3_8cce7"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/narak/narak_animations.tres" id="4_mc6jo"]
 
-[node name="ResultScreen" type="Control" unique_id=89223704]
+[node name="ResultScreen" type="Control" unique_id=1281249322]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_8f1ce")
+theme = ExtResource("1_e4qsg")
+script = ExtResource("2_rwjaq")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1553926418]
-layout_mode = 1
-anchors_preset = 15
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=1956744465]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_8cce7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background" type="ColorRect" parent="." unique_id=57914398]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.4, 0.18, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1828750132]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=565672867]
+layout_mode = 2
+theme_type_variation = &"NavyPanel"
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel" unique_id=792051007]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/Panel/Margin" unique_id=729553451]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NarakHolder" type="Control" parent="CenterContainer/Panel/Margin/Content" unique_id=1599608401]
+custom_minimum_size = Vector2(220, 150)
+layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1240857603]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="NarakSprite" type="AnimatedSprite2D" parent="CenterContainer/Panel/Margin/Content/NarakHolder" unique_id=95008812]
+position = Vector2(110, 75)
+scale = Vector2(0.7, 0.7)
+sprite_frames = ExtResource("4_mc6jo")
+animation = &"cheer"
+autoplay = "cheer"
 
-[node name="Content" type="VBoxContainer" parent="CenterContainer" unique_id=1361776394]
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/Margin/Content" unique_id=220921777]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/Content" unique_id=1985743719]
+[node name="HitsLabel" type="Label" parent="CenterContainer/Panel/Margin/Content" unique_id=60088806]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="HitsLabel" type="Label" parent="CenterContainer/Content" unique_id=920724623]
+[node name="AccuracyLabel" type="Label" parent="CenterContainer/Panel/Margin/Content" unique_id=537824298]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="AccuracyLabel" type="Label" parent="CenterContainer/Content" unique_id=2144416901]
+[node name="ScoreLabel" type="Label" parent="CenterContainer/Panel/Margin/Content" unique_id=915817908]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="CenterContainer/Content" unique_id=1531077393]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Content" unique_id=1472535733]
+[node name="Spacer" type="Control" parent="CenterContainer/Panel/Margin/Content" unique_id=78075918]
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 
-[node name="RetryButton" type="Button" parent="CenterContainer/Content/Buttons" unique_id=190610083]
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Panel/Margin/Content" unique_id=538199416]
 layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="CenterContainer/Panel/Margin/Content/Buttons" unique_id=988127741]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+theme_type_variation = &"RedButton"
 text = "Retry"
 
-[node name="MapButton" type="Button" parent="CenterContainer/Content/Buttons" unique_id=608732840]
+[node name="MapButton" type="Button" parent="CenterContainer/Panel/Margin/Content/Buttons" unique_id=1636776885]
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
 text = "Return to Map"
 
-[connection signal="pressed" from="CenterContainer/Content/Buttons/RetryButton" to="." method="_on_retry_button_pressed"]
-[connection signal="pressed" from="CenterContainer/Content/Buttons/MapButton" to="." method="_on_map_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/Margin/Content/Buttons/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/Margin/Content/Buttons/MapButton" to="." method="_on_map_button_pressed"]

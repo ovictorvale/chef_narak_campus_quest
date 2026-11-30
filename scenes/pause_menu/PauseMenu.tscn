@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu/pause_menu.gd" id="1_6bqr3"]
+[ext_resource type="Theme" path="res://assets/ui/theme/chef_theme.tres" id="2_muaku"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icone_pause_3x.png" id="3_6miwl"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1023995354]
+process_mode = 3
+layer = 100
+visible = false
+script = ExtResource("1_6bqr3")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=257860423]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1044809711]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_muaku")
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1520486780]
+layout_mode = 2
+theme_type_variation = &"WoodPanel"
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=2031363002]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=399603778]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PauseIcon" type="TextureRect" parent="Center/Panel/Margin/Content" unique_id=335185737]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+texture = ExtResource("3_6miwl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/Content" unique_id=545318735]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/Margin/Content" unique_id=408889990]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Center/Panel/Margin/Content" unique_id=562188389]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+theme_type_variation = &"BrownButton"
+text = "Restart Level"
+
+[node name="MapButton" type="Button" parent="Center/Panel/Margin/Content" unique_id=644327675]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+theme_type_variation = &"BrownButton"
+text = "Return to Map"
+
+[node name="OptionsButton" type="Button" parent="Center/Panel/Margin/Content" unique_id=649039831]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+theme_type_variation = &"BlueButton"
+text = "Options"

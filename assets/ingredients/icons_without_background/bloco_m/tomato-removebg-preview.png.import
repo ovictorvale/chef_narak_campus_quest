@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c00reksvvwbi5"
-path="res://.godot/imported/onion_without_background.png-97ea73766214dc00697d8065ffc83baa.ctex"
+uid="uid://cu0acm5eoah65"
+path="res://.godot/imported/tomato-removebg-preview.png-fa803f811bb04f46cb3a40f7c8ed98a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/onion_without_background.png"
-dest_files=["res://.godot/imported/onion_without_background.png-97ea73766214dc00697d8065ffc83baa.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/tomato-removebg-preview.png"
+dest_files=["res://.godot/imported/tomato-removebg-preview.png-fa803f811bb04f46cb3a40f7c8ed98a5.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7huavgy5phei"
-path="res://.godot/imported/carrot_without_background.png-f6952d15f0ca84e85254d4c1dd591857.ctex"
+uid="uid://b6gj0ggo5vhps"
+path="res://.godot/imported/cheese-removebg-preview.png-4ecbc5be3614b51b3644e22f4d8abed7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ingredients/icons_without_background/bloco_m/carrot_without_background.png"
-dest_files=["res://.godot/imported/carrot_without_background.png-f6952d15f0ca84e85254d4c1dd591857.ctex"]
+source_file="res://assets/ingredients/icons_without_background/bloco_m/cheese-removebg-preview.png"
+dest_files=["res://.godot/imported/cheese-removebg-preview.png-4ecbc5be3614b51b3644e22f4d8abed7.ctex"]
 
 [params]
 
