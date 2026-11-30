@@ -35,7 +35,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is CharacterBody2D:
 		return
 
-	var narak: Node = get_tree().current_scene.get_node_or_null("Narak")
+	# O Narak é irmão do ingrediente na CollectionLevel (não depende de current_scene).
+	var parent_node: Node = get_parent()
+	var narak: Node = parent_node.get_node_or_null("Narak") if parent_node != null else null
 	if body != narak:
 		return
 

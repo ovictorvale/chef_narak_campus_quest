@@ -9,10 +9,111 @@ const RESULT_SCREEN_SCENE: String = "res://scenes/result_screen/ResultScreen.tsc
 const ICON_HIT: Texture2D = preload("res://assets/ui/icons/icone_check.png")
 const ICON_MISS: Texture2D = preload("res://assets/ui/icons/icone_close.png")
 const ICON_NEUTRAL: Texture2D = preload("res://assets/ui/icons/icone_target.png")
-
-const GROUND_ITEM_Y: float = 615.0
-const MIN_ITEM_DISTANCE: float = 125.0
-const DISTRACTOR_COUNT: int = 5
+const DistractorPicker = preload("res://scripts/collection_stage/distractor_picker.gd")
+const WORLD_WIDTH: float = 2560.0
+## Fundo de cada fase (o mesmo bloco da receita escolhida no CampusMap).
+const STAGE_BACKGROUNDS: Dictionary = {
+	"bloco_m": "res://assets/backgrounds/bloco_M_1280x720.png",
+	"bloco_t": "res://assets/backgrounds/bloco_t_1280x720.png",
+	"bloco_h": "res://assets/backgrounds/bloco_h_1280x720.png",
+	"student_center": "res://assets/backgrounds/student_center_1280x720.png",
+}
+const GROUND_TOP_Y: float = 660.0
+## Os 10 ingredientes de cada fase são de três tipos:
+##  - no chão (STAGE_GROUND_ITEMS): o Narak os alcança andando e passa por cima dos outros pulando;
+##  - em plataforma fácil: um pulo a partir do chão;
+##  - em plataforma alta: exige parkour, subindo por degraus SEM item (papel "step").
+## Os itens de plataforma pairam ITEM_ABOVE_SURFACE px acima do topo da pedra (centro do ícone).
+## Com essa folga, quem anda pelo chão (topo da cabeça em y≈538) passa por baixo sem encostar.
+const ITEM_ABOVE_SURFACE: float = 68.0
+## Ingrediente no chão: centro do ícone encostando no solo (topo do chão em y=660).
+const GROUND_ITEM_Y: float = 622.0
+## Se o Narak cair por algum motivo, volta ao início (sem vidas nem penalidade).
+const FALL_RESET_Y: float = 900.0
+const NARAK_START: Vector2 = Vector2(124.0, 649.0)
+## Calibração da arte de cada plataforma: largura da imagem (px) e linha (px) em que fica o topo
+## da pedra, onde o Narak pisa. Enfeites (placa, poste, caixas) ficam acima dessa linha.
+const PLATFORM_ART: Dictionary = {
+	"platform_small_garden": {"width": 278, "surface_row": 61},
+	"platform_small_plain": {"width": 310, "surface_row": 42},
+	"platform_small_bush": {"width": 318, "surface_row": 49},
+	"platform_fence": {"width": 278, "surface_row": 49},
+	"platform_vine_bridge": {"width": 378, "surface_row": 51},
+	"platform_banner": {"width": 265, "surface_row": 165},
+	"platform_lamp": {"width": 344, "surface_row": 194},
+	"platform_crates": {"width": 386, "surface_row": 152},
+}
+## Plataformas de cada bloco: [arte, x do centro, y do topo, escala, papel].
+## papel "item": a plataforma carrega um ingrediente; "step": degrau SEM item, usado para o parkour.
+const STAGE_PLATFORMS: Dictionary = {
+	# Bloco M: duas torres de parkour (degraus subindo à direita) e plataformas fáceis entre elas.
+	"bloco_m": [
+		["platform_small_garden", 430.0, 585.0, 0.50, "step"],
+		["platform_small_plain", 620.0, 495.0, 0.50, "step"],
+		["platform_fence", 810.0, 405.0, 0.50, "item"],
+		["platform_small_bush", 430.0, 405.0, 0.50, "item"],
+		["platform_vine_bridge", 1180.0, 535.0, 0.45, "item"],
+		["platform_small_plain", 1530.0, 535.0, 0.50, "item"],
+		["platform_small_garden", 1760.0, 585.0, 0.50, "step"],
+		["platform_small_plain", 1940.0, 495.0, 0.50, "step"],
+		["platform_fence", 2120.0, 405.0, 0.50, "item"],
+		["platform_small_bush", 1760.0, 405.0, 0.50, "item"],
+		["platform_small_bush", 2420.0, 530.0, 0.50, "item"],
+	],
+	# Bloco T: pirâmide no centro (dois lados sobem até o topo) e plataformas fáceis nas pontas.
+	"bloco_t": [
+		["platform_fence", 570.0, 535.0, 0.50, "item"],
+		["platform_small_garden", 850.0, 590.0, 0.50, "step"],
+		["platform_small_plain", 1030.0, 500.0, 0.50, "step"],
+		["platform_small_bush", 1390.0, 500.0, 0.50, "step"],
+		["platform_small_plain", 1570.0, 590.0, 0.50, "step"],
+		["platform_small_bush", 850.0, 410.0, 0.50, "item"],
+		["platform_vine_bridge", 1210.0, 400.0, 0.45, "item"],
+		["platform_fence", 1570.0, 410.0, 0.50, "item"],
+		["platform_vine_bridge", 1800.0, 530.0, 0.45, "item"],
+		["platform_small_garden", 2160.0, 535.0, 0.50, "item"],
+		["platform_small_plain", 2470.0, 540.0, 0.50, "item"],
+	],
+	# Bloco H: escadaria alta no meio, com três ingredientes lá em cima.
+	"bloco_h": [
+		["platform_fence", 580.0, 540.0, 0.50, "item"],
+		["platform_small_garden", 850.0, 585.0, 0.50, "step"],
+		["platform_small_plain", 1030.0, 500.0, 0.50, "step"],
+		["platform_small_bush", 1210.0, 415.0, 0.50, "step"],
+		["platform_fence", 850.0, 415.0, 0.50, "item"],
+		["platform_small_garden", 1030.0, 330.0, 0.50, "item"],
+		["platform_small_plain", 1390.0, 330.0, 0.50, "item"],
+		["platform_small_bush", 1650.0, 535.0, 0.50, "item"],
+		["platform_vine_bridge", 2020.0, 530.0, 0.45, "item"],
+		["platform_small_garden", 2420.0, 535.0, 0.50, "item"],
+	],
+	# Student Center: ponte alta de degraus, com ingredientes pendurados embaixo dela e no fim.
+	"student_center": [
+		["platform_fence", 540.0, 535.0, 0.50, "item"],
+		["platform_small_garden", 760.0, 585.0, 0.50, "step"],
+		["platform_small_plain", 940.0, 495.0, 0.50, "step"],
+		["platform_small_bush", 1120.0, 410.0, 0.50, "step"],
+		["platform_small_garden", 1320.0, 410.0, 0.50, "step"],
+		["platform_small_plain", 1520.0, 410.0, 0.50, "step"],
+		["platform_small_plain", 1220.0, 520.0, 0.50, "item"],
+		["platform_small_bush", 1420.0, 520.0, 0.50, "item"],
+		["platform_fence", 1690.0, 320.0, 0.50, "item"],
+		["platform_vine_bridge", 1860.0, 530.0, 0.45, "item"],
+		["platform_fence", 2160.0, 535.0, 0.50, "item"],
+		["platform_small_bush", 2460.0, 535.0, 0.50, "item"],
+	],
+}
+## Ingredientes no chão de cada bloco (x). O Narak passa por cima deles pulando.
+const STAGE_GROUND_ITEMS: Dictionary = {
+	"bloco_m": [1010.0, 1360.0, 2270.0],
+	"bloco_t": [370.0, 2000.0, 2310.0],
+	"bloco_h": [370.0, 1850.0, 2230.0],
+	"student_center": [340.0, 2010.0, 2310.0],
+}
+## Ordem de desenho: plataformas < ingredientes < Narak, para nada cobrir os itens.
+const Z_PLATFORMS: int = 1
+const Z_ITEMS: int = 2
+const Z_NARAK: int = 3
 
 @onready var narak: CharacterBody2D = get_node_or_null("Narak") as CharacterBody2D
 @onready var hud_layer: CanvasLayer = get_node_or_null("HUD") as CanvasLayer
@@ -28,7 +129,6 @@ var _collecting: bool = false
 var _phase_finished: bool = false
 var _collectible_nodes: Array[Area2D] = []
 var _platforms_root: Node2D
-
 var _status_panel: PanelContainer
 var _status_icon: TextureRect
 
@@ -43,16 +143,35 @@ func _ready() -> void:
 		push_error("CollectionLevel: nó 'Narak' não foi encontrado na cena.")
 		return
 
+	narak.z_index = Z_NARAK
 	_load_stage_data()
+	_apply_stage_background()
 	_hide_existing_platform_nodes(self)
 	_build_environment()
 	_setup_accessible_hud()
-
-	# A lista de receita permanece oculta durante toda a coleta em todos os modos.
 	_enforce_hidden_recipe_list()
-
+	# RecipePreview já realizou a memorização; iniciar diretamente a coleta.
+	if recipe_label != null:
+		recipe_label.text = ""
+	if countdown_label != null:
+		countdown_label.text = ""
+	if recipe_panel != null:
+		recipe_panel.hide()
 	_start_collection()
 	_update_slots()
+
+
+func _apply_stage_background() -> void:
+	# O mapa é 2560 px: dois sprites lado a lado com a arte 1280x720 do bloco atual.
+	var path: String = str(STAGE_BACKGROUNDS.get(GameState.current_level, STAGE_BACKGROUNDS[DEFAULT_STAGE]))
+	var texture: Texture2D = load(path) as Texture2D
+	if texture == null:
+		push_warning("CollectionLevel: fundo não encontrado: " + path)
+		return
+	for node_name in ["BackgroundLeft", "BackgroundRight"]:
+		var sprite: Sprite2D = get_node_or_null(node_name) as Sprite2D
+		if sprite != null:
+			sprite.texture = texture
 
 
 func _process(_delta: float) -> void:
@@ -76,7 +195,6 @@ func _setup_accessible_hud() -> void:
 	var help_font: int = 19 if GameState.large_text_enabled else 16
 	var bg_alpha: float = 0.96 if GameState.high_contrast_enabled else 0.84
 
-	# Painel de status com icone + texto + cor (feedback acessivel)
 	if status_label != null:
 		_status_panel = PanelContainer.new()
 		_status_panel.name = "AccessibleStatusPanel"
@@ -104,7 +222,6 @@ func _setup_accessible_hud() -> void:
 		status_label.add_theme_font_size_override("font_size", base_font)
 		status_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
 
-	# Painel de contraste para contagem de vagas
 	if slots_label != null:
 		var slots_panel := PanelContainer.new()
 		slots_panel.name = "AccessibleSlotsPanel"
@@ -118,12 +235,10 @@ func _setup_accessible_hud() -> void:
 			_create_hud_style(Color(0.90, 0.75, 0.42, 1.0), bg_alpha)
 		)
 		hud_layer.add_child(slots_panel)
-
 		slots_label.reparent(slots_panel, false)
 		slots_label.add_theme_font_size_override("font_size", base_font)
 		slots_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
 
-	# Painel de contraste para controles no rodape
 	if help_label != null:
 		var help_panel := PanelContainer.new()
 		help_panel.name = "AccessibleHelpPanel"
@@ -137,7 +252,6 @@ func _setup_accessible_hud() -> void:
 			_create_hud_style(Color(0.55, 0.78, 0.95, 0.85), bg_alpha)
 		)
 		hud_layer.add_child(help_panel)
-
 		help_label.reparent(help_panel, false)
 		help_label.add_theme_font_size_override("font_size", help_font)
 		help_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
@@ -227,6 +341,8 @@ func _load_stage_data() -> void:
 		push_error("CollectionLevel: a fase precisa ter exatamente 5 ingredientes-alvo.")
 		return
 
+	# RecipePreview deve preparar o estado antes de trocar para esta cena.
+	# Só preservamos os dados quando pertencem à fase que está sendo aberta.
 	var expected_targets: Array[String] = []
 	for target_value in targets_value:
 		expected_targets.append(str(target_value))
@@ -263,74 +379,64 @@ func _spawn_collectibles() -> void:
 	for target_id in GameState.recipe_ids:
 		ids.append(str(target_id))
 
-	var distractors: Array[String] = []
+	var catalog_ids: Array[String] = []
 	for catalog_key in _catalog.keys():
-		var ingredient_id: String = str(catalog_key)
-		if ingredient_id not in GameState.recipe_ids:
-			var item_data: Variant = _catalog.get(ingredient_id, {})
-			if item_data is Dictionary:
-				var icon_path: String = str(item_data.get("icon", ""))
-				if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
-					distractors.append(ingredient_id)
+		catalog_ids.append(str(catalog_key))
 
-	if distractors.size() < DISTRACTOR_COUNT:
-		push_error("CollectionLevel: são necessários pelo menos %d distratores válidos no catálogo." % DISTRACTOR_COUNT)
+	# Distratores da mesma família de cor dos alvos: só a memória separa certo de errado.
+	var distractors: Array[String] = DistractorPicker.pick(ids, catalog_ids, GameState.SLOTS)
+	if distractors.size() < GameState.SLOTS:
+		push_error("CollectionLevel: são necessários pelo menos 5 distratores no catálogo.")
 		return
+	ids.append_array(distractors)
 
-	distractors.shuffle()
-	for index in range(DISTRACTOR_COUNT):
-		ids.append(distractors[index])
-
-	# Embaralha os 10 itens (5 corretos + 5 distratores) e suas posições.
+	# A ordem dos ingredientes e suas posições mudam a cada partida.
 	ids.shuffle()
 	var spawn_positions: Array[Vector2] = _generate_spawn_positions(ids.size())
 	for index in range(mini(ids.size(), spawn_positions.size())):
 		_create_collectible(ids[index], spawn_positions[index])
 
+	if _collectible_nodes.size() < GameState.SLOTS:
+		push_error("CollectionLevel: menos de 5 ingredientes disponíveis; as 5 escolhas não são possíveis.")
+
 	if _collectible_nodes.is_empty():
-		_set_status_feedback(
-			"Ingredient icons could not be loaded.",
-			ICON_MISS,
-			Color(1.0, 0.52, 0.52)
-		)
+		if status_label != null:
+			status_label.text = "Ingredient icons could not be loaded. Check recipes_gdd14.json."
 		push_error("CollectionLevel: nenhum ingrediente foi criado; confira os caminhos 'icon' no JSON.")
 
 
 func _generate_spawn_positions(amount: int) -> Array[Vector2]:
-	var candidate_positions: Array[Vector2] = [
-		Vector2(280.0, 524.0),
-		Vector2(730.0, 499.0),
-		Vector2(1180.0, 474.0),
-		Vector2(1630.0, 449.0),
-		Vector2(2080.0, 424.0),
-		Vector2(505.0, GROUND_ITEM_Y),
-		Vector2(955.0, GROUND_ITEM_Y),
-		Vector2(1405.0, GROUND_ITEM_Y),
-		Vector2(1855.0, GROUND_ITEM_Y),
-		Vector2(2320.0, GROUND_ITEM_Y)
-	]
+	## Ingredientes no chão + um por plataforma "item", no centro dela.
+	## A ordem é sorteada: qual ingrediente cai em qual lugar muda a cada partida.
+	var selected: Array[Vector2] = []
+	for ground_x in STAGE_GROUND_ITEMS.get(GameState.current_level, STAGE_GROUND_ITEMS[DEFAULT_STAGE]):
+		selected.append(Vector2(float(ground_x), GROUND_ITEM_Y))
+	for entry in _current_platform_layout():
+		if str(entry[4]) == "item":
+			selected.append(Vector2(float(entry[1]), float(entry[2]) - ITEM_ABOVE_SURFACE))
+	selected.shuffle()
+	if selected.size() > amount:
+		selected.resize(amount)
+	return selected
 
-	candidate_positions.shuffle()
-	return candidate_positions.slice(0, mini(amount, candidate_positions.size()))
+
+func _current_platform_layout() -> Array:
+	return STAGE_PLATFORMS.get(GameState.current_level, STAGE_PLATFORMS[DEFAULT_STAGE])
 
 
 func _create_collectible(ingredient_id: String, world_position: Vector2) -> void:
 	var ingredient_data: Variant = _catalog.get(ingredient_id, {})
-	var icon_path: String = ""
-	if ingredient_data is Dictionary:
-		icon_path = str(ingredient_data.get("icon", ""))
+	if not (ingredient_data is Dictionary):
+		return
 
+	var icon_path: String = str(ingredient_data.get("icon", ""))
 	if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
-		if GameState.INGREDIENTS_DB.has(ingredient_id):
-			icon_path = str(GameState.INGREDIENTS_DB[ingredient_id].get("sprite", ""))
-
-	if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
-		push_error("CollectionLevel: ícone não encontrado para '%s': %s" % [ingredient_id, icon_path])
+		push_warning("CollectionLevel: ícone não encontrado para " + ingredient_id + ": " + icon_path)
 		return
 
 	var texture: Texture2D = load(icon_path) as Texture2D
 	if texture == null:
-		push_error("CollectionLevel: falha ao carregar textura de '%s': %s" % [ingredient_id, icon_path])
+		push_warning("CollectionLevel: não foi possível carregar o ícone de " + ingredient_id)
 		return
 
 	var item := INGREDIENT_SCENE.instantiate() as CollectibleIngredient
@@ -340,7 +446,7 @@ func _create_collectible(ingredient_id: String, world_position: Vector2) -> void
 
 	item.name = "Ingredient_" + ingredient_id
 	item.position = world_position
-	item.z_index = 2
+	item.z_index = Z_ITEMS
 	item.configure(ingredient_id, texture)
 	item.collected.connect(_on_ingredient_collected)
 	add_child(item)
@@ -352,13 +458,11 @@ func _on_ingredient_collected(ingredient_id: String, item: Area2D) -> void:
 		return
 
 	var was_correct: bool = GameState.register_collection(ingredient_id)
-	var display_name: String = _get_ingredient_display_name(ingredient_id)
-
 	item.queue_free()
 	_collectible_nodes.erase(item)
 	_update_slots()
 
-	# Feedback multimodal: icone + texto + cor sem entregar respostas restantes.
+	var display_name: String = _get_ingredient_display_name(ingredient_id)
 	if was_correct:
 		_set_status_feedback(
 			"Correct: %s (+%d pts)" % [display_name, GameState.POINTS_PER_HIT],
@@ -392,8 +496,10 @@ func _finish_collection() -> void:
 	_enforce_hidden_recipe_list()
 	_update_slots()
 
+	# Mantém o feedback da quinta escolha visível antes da conclusão.
 	await get_tree().create_timer(1.2).timeout
 
+	# Mensagem neutra: a aprovação depende do resultado de Accuracy.
 	_set_status_feedback(
 		"All 5 choices completed! Loading results...",
 		ICON_NEUTRAL,
@@ -417,29 +523,54 @@ func _update_slots() -> void:
 
 
 func _build_environment() -> void:
-	_add_platform(Vector2(1280, 690), Vector2(2560, 60), Color(0.20, 0.34, 0.25))
+	# Chão contínuo (topo em y=660) e paredes invisíveis: o Narak nunca sai do mundo.
+	_add_platform(Vector2(WORLD_WIDTH * 0.5, GROUND_TOP_Y + 30.0), Vector2(WORLD_WIDTH, 60.0), Color(0.20, 0.34, 0.25))
+	_add_invisible_wall(Vector2(-30.0, 360.0))
+	_add_invisible_wall(Vector2(WORLD_WIDTH + 30.0, 360.0))
+
+
+func _add_invisible_wall(center: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.position = center
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(60.0, 1600.0)
+	collision.shape = shape
+	body.add_child(collision)
+	add_child(body)
+
+
+func _physics_process(_delta: float) -> void:
+	# Rede de segurança contra travamento: se cair do mundo, volta ao ponto inicial.
+	if narak != null and _collecting and narak.position.y > FALL_RESET_Y:
+		narak.position = NARAK_START
+		narak.velocity = Vector2.ZERO
 
 
 func _build_platforms() -> void:
+	# As plataformas são criadas ao entrar na CollectionLevel, após a RecipePreview.
 	if _platforms_root != null:
 		return
 
 	_platforms_root = Node2D.new()
 	_platforms_root.name = "Platforms"
-	_platforms_root.z_index = 1
+	_platforms_root.z_index = Z_PLATFORMS
 	add_child(_platforms_root)
 
-	_add_art_platform("platform_small_garden", Vector2(280, 560), 0.62)
-	_add_art_platform("platform_small_plain", Vector2(730, 535), 0.62)
-	_add_art_platform("platform_fence", Vector2(1180, 510), 0.62)
-	_add_art_platform("platform_small_bush", Vector2(1630, 485), 0.62)
-	_add_art_platform("platform_vine_bridge", Vector2(2080, 460), 0.52)
+	# As plataformas são OPCIONAIS: a fase inteira é percorrida andando pelo chão.
+	# Por isso a colisão é "one-way" (só segura por cima): o Narak passa por baixo e
+	# pelos lados sem ficar preso e pode subir pulando de baixo para cima.
+	# Cada bloco tem o seu próprio layout em STAGE_PLATFORMS (degraus e plataformas com item).
+	# Menor valor de Y = mais alto na tela; o pulo do Narak alcança ~137 px.
+	for entry in _current_platform_layout():
+		_add_art_platform(str(entry[0]), Vector2(float(entry[1]), float(entry[2])), float(entry[3]))
 
 
 func _set_narak_controls_enabled(enabled: bool) -> void:
 	if narak == null:
 		return
 
+	# O próprio script do Narak bloqueia a entrada e a física durante a memorização.
 	if narak.has_method("set_controls_enabled"):
 		narak.call("set_controls_enabled", enabled)
 	else:
@@ -449,6 +580,8 @@ func _set_narak_controls_enabled(enabled: bool) -> void:
 
 
 func _hide_existing_platform_nodes(parent_node: Node) -> void:
+	# Esconde plataformas que já estavam salvas na cena .tscn.
+	# As plataformas da coleta são criadas pelo script ao entrar nesta fase.
 	for child in parent_node.get_children():
 		var node_name: String = child.name.to_lower()
 		var is_platform_node: bool = (
@@ -490,9 +623,13 @@ func _add_art_platform(asset_name: String, surface_position: Vector2, art_scale:
 	if texture == null or _platforms_root == null:
 		return
 
+	var art: Dictionary = PLATFORM_ART.get(asset_name, {"width": texture.get_width(), "surface_row": 10})
+	var surface_row: float = float(art["surface_row"]) - 2.0  # inclui o contorno escuro da pedra
+
+	# O corpo fica no topo da pedra (surface_position.y = onde o Narak pisa).
 	var body := StaticBody2D.new()
 	body.name = asset_name
-	body.position = Vector2(surface_position.x, surface_position.y + 8.0)
+	body.position = surface_position
 	body.collision_layer = 1
 	body.collision_mask = 1
 	body.z_index = 1
@@ -501,22 +638,40 @@ func _add_art_platform(asset_name: String, surface_position: Vector2, art_scale:
 	sprite.texture = texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.scale = Vector2.ONE * art_scale
-	sprite.z_index = 1
-
-	var top_margin: float = 10.0
-	sprite.position.y = (float(texture.get_height()) * 0.5 - top_margin) * art_scale
+	# Alinha a linha do topo da pedra da arte com o topo da colisão.
+	sprite.position.y = (float(texture.get_height()) * 0.5 - surface_row) * art_scale
 	body.add_child(sprite)
 
 	var collision := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	var platform_width: float = float(texture.get_width()) * art_scale * 0.88
-	shape.size = Vector2(maxf(platform_width, 90.0), 16.0)
-
-	collision.position.y = 8.0
+	shape.size = Vector2(maxf(platform_footprint_width(asset_name, art_scale), 90.0), 16.0)
+	collision.one_way_collision = true
+	collision.position.y = 8.0  # topo da colisão exatamente em surface_position.y
 	collision.shape = shape
 	body.add_child(collision)
 
 	_platforms_root.add_child(body)
+
+
+## Largura útil (onde dá para pisar) de uma plataforma na escala dada.
+static func platform_footprint_width(asset_name: String, art_scale: float) -> float:
+	var art: Dictionary = PLATFORM_ART.get(asset_name, {"width": 200})
+	return float(art["width"]) * art_scale * 0.9
+
+
+func _add_platform_decoration(asset_name: String, world_position: Vector2, art_scale: float) -> void:
+	var texture: Texture2D = _find_platform_texture(asset_name)
+	if texture == null or _platforms_root == null:
+		return
+
+	var sprite := Sprite2D.new()
+	sprite.name = asset_name
+	sprite.texture = texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.position = world_position
+	sprite.scale = Vector2.ONE * art_scale
+	sprite.z_index = 2
+	_platforms_root.add_child(sprite)
 
 
 func _add_platform(center: Vector2, size: Vector2, tint: Color) -> void:
