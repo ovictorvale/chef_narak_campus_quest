@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
 radius = 28.0
-height = 122.0
+height = 148.0
 
 [node name="Narak" type="CharacterBody2D" unique_id=452789403]
 script = ExtResource("1")
