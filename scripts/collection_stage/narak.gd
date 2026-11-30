@@ -37,6 +37,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE or event.keycode == KEY_W or event.keycode == KEY_UP:
+			AudioManager.play_sfx("pulo")
 			_jump_requested = true
 
 func _physics_process(delta: float) -> void:
