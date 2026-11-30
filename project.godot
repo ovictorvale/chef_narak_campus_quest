@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameState="*uid://c4rufr6de06uj"
 PauseMenu="*res://scenes/pause_menu/PauseMenu.tscn"
+AudioManager="*uid://jdjdm4dm8hg3"
 
 [display]
 

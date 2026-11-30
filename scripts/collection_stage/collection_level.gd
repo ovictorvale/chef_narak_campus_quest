@@ -51,6 +51,7 @@ func _ready() -> void:
 	# A lista de receita permanece oculta durante toda a coleta em todos os modos.
 	_enforce_hidden_recipe_list()
 
+	AudioManager.play_bgm("fases")
 	_start_collection()
 	_update_slots()
 
@@ -360,12 +361,14 @@ func _on_ingredient_collected(ingredient_id: String, item: Area2D) -> void:
 
 	# Feedback multimodal: icone + texto + cor sem entregar respostas restantes.
 	if was_correct:
+		AudioManager.play_sfx("ponto")
 		_set_status_feedback(
 			"Correct: %s (+%d pts)" % [display_name, GameState.POINTS_PER_HIT],
 			ICON_HIT,
 			Color(0.45, 0.96, 0.62)
 		)
 	else:
+		AudioManager.play_sfx("errado")
 		_set_status_feedback(
 			"Wrong item: %s (%d pts)" % [display_name, GameState.POINTS_PER_MISS],
 			ICON_MISS,

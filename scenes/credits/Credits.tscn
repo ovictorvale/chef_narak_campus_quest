@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://vef14fkganpk"]
 
-[ext_resource type="Theme" path="res://assets/ui/theme/chef_theme.tres" id="1_ymb2p"]
-[ext_resource type="Script" path="res://scripts/credits/credits.gd" id="2_kb4v8"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/menu_1280x720.png" id="3_yudwt"]
-[ext_resource type="Texture2D" path="res://assets/ui/logo/chef_narak_logo.png" id="4_t6k7w"]
+[ext_resource type="Theme" uid="uid://b4o0h7wu0kb8v" path="res://assets/ui/theme/chef_theme.tres" id="1_ymb2p"]
+[ext_resource type="Script" uid="uid://b3rmp88dtclox" path="res://scripts/credits/credits.gd" id="2_kb4v8"]
+[ext_resource type="Texture2D" uid="uid://db5c3lf01g3fq" path="res://assets/backgrounds/menu_1280x720.png" id="3_yudwt"]
+[ext_resource type="Texture2D" uid="uid://dfwcjpmxbuiw1" path="res://assets/ui/logo/chef_narak_logo.png" id="4_t6k7w"]
 
 [node name="Credits" type="Control" unique_id=1161860925]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("1_ymb2p")

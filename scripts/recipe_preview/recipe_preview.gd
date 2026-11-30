@@ -15,6 +15,7 @@ const BACKGROUNDS = {
 
 
 func _ready() -> void:
+	AudioManager.play_bgm("relogio")
 	message_label.text = "Memorize the ingredients!"
 	countdown_timer.timeout.connect(_on_countdown_timer_timeout)
 

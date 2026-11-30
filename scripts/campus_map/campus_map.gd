@@ -37,6 +37,7 @@ var _previous_x: float = 0.0
 
 
 func _ready() -> void:
+	AudioManager.play_bgm("mapa")
 	student_center_button.text = student_center_button.text.strip_edges()
 
 	_configure_block(block_m_button, "bloco_m")

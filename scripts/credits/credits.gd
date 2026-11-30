@@ -7,6 +7,7 @@ const MAIN_MENU_SCENE := "res://scenes/main_menu/MainMenu.tscn"
 
 
 func _ready() -> void:
+	AudioManager.play_bgm("menu")
 	back_button.pressed.connect(_on_back_pressed)
 	back_button.grab_focus.call_deferred()
 

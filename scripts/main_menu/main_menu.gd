@@ -20,6 +20,7 @@ var _options_panel: Control = null
 
 
 func _ready() -> void:
+	AudioManager.play_bgm("menu")
 	for button in menu_buttons:
 		button.focus_entered.connect(
 			_on_button_focus_entered.bind(button)

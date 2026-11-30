@@ -91,6 +91,11 @@ func _setup_accessible_feedback() -> void:
 
 
 func _show_result(approved: bool) -> void:
+	AudioManager.stop_bgm()
+	if approved:
+		AudioManager.play_sfx("vitoria")
+	else:
+		AudioManager.play_sfx("derrota")
 	var base_bg: Color = VICTORY_COLOR if approved else DEFEAT_COLOR
 	if GameState.high_contrast_enabled:
 		base_bg.a = 0.78
