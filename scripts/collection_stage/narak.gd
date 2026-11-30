@@ -29,6 +29,8 @@ func set_controls_enabled(enabled: bool) -> void:
 		velocity = Vector2.ZERO
 		if animated_sprite != null and animated_sprite.sprite_frames != null and animated_sprite.sprite_frames.has_animation("idle"):
 			animated_sprite.play("idle")
+			if GameState.reduce_animations_enabled:
+				animated_sprite.stop()
 
 func _input(event: InputEvent) -> void:
 	if not _controls_enabled:
@@ -85,6 +87,10 @@ func _update_animation(direction: float) -> void:
 			animated_sprite.play("jump")
 	elif absf(direction) < 0.01:
 		if animated_sprite.animation != "idle":
+			animated_sprite.play("idle")
+		if GameState.reduce_animations_enabled:
+			animated_sprite.stop()
+		elif not animated_sprite.is_playing():
 			animated_sprite.play("idle")
 	elif Input.is_key_pressed(KEY_SHIFT):
 		if animated_sprite.animation != "run":
