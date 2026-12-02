@@ -11,11 +11,20 @@ config_version=5
 [application]
 
 config/name="chef_narak_campus_quest"
+run/main_scene="uid://dm7sfwxll3r5y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*uid://c4rufr6de06uj"
+PauseMenu="*res://scenes/pause_menu/PauseMenu.tscn"
+AudioManager="*uid://jdjdm4dm8hg3"
+
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

@@ -1,0 +1,351 @@
+[gd_scene format=3 uid="uid://tt7iupaud6vg"]
+
+[ext_resource type="Script" uid="uid://brwvvx52j40bs" path="res://scripts/campus_map/campus_map.gd" id="1_5ky36"]
+[ext_resource type="Texture2D" uid="uid://dwwpe8u8tk5d" path="res://assets/map/campus_map_clean_1280x720.png" id="2_3p56x"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/narak/narak_animations.tres" id="3_ni81g"]
+[ext_resource type="Texture2D" uid="uid://ciim1totjtgbk" path="res://assets/map/marcador_star.png" id="3_wogup"]
+[ext_resource type="Texture2D" uid="uid://w5olxkyaydkh" path="res://assets/map/marcador_lock.png" id="4_1gjp0"]
+
+[sub_resource type="Curve2D" id="Curve2D_1gjp0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 299, 269, 0, 0, 0, 0, 364.90164, 317.11703, 0, 0, 0, 0, 443.59018, 242.14894, 0, 0, 0, 0, 574.40985, 234.74467, 0, 0, 0, 0, 704.246, 239.37234, 0, 0, 0, 0, 783, 296, 0, 0, 0, 0, 854.73773, 335.62766)
+}
+point_count = 7
+
+[sub_resource type="Curve2D" id="Curve2D_ni81g"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 866, 342.99997, -0.31788945, 4.9272842, 0.31788945, -4.9272842, 903, 325, 4.571311, 4.2744727, -4.571311, -4.2744727, 870, 281, 6.055769, 1.5797659, -6.055769, -1.5797659, 826, 253, 8.522803, 0.09910236, -8.522803, -0.09910236, 755, 251, 11.28, 0, -11.28, 0, 654, 251, 10.804563, -0.17616135, -10.804563, 0.17616135, 560, 251, 6.338325, -1.9353663, -6.338325, 1.9353663, 470, 254, 4.030729, -4.314583, -4.030729, 4.314583, 429, 291, 3.3885016, -4.6963444, -3.3885016, 4.6963444, 399, 330, 1.4188136, -3.6990497, -1.4188136, 3.6990497, 372, 370, 0, 0, 0, 0, 371, 403)
+}
+point_count = 12
+
+[sub_resource type="Curve2D" id="Curve2D_iw8kh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 371, 403, -1.1900038, 3.7769682, 1.1900038, -3.7769682, 371, 370, -3.1752212, 4.5360303, 3.1752212, -4.5360303, 394, 330, -4.456859, 4.3425803, 4.456859, -4.3425803, 427, 290, -6.6359577, 1.9458824, 6.6359577, -1.9458824, 472, 254, -10.564701, 0.17414342, 10.564701, -0.17414342, 560, 251, -11.28, 0, 11.28, 0, 654, 251, -7.807029, -0.14109088, 7.807029, 0.14109088, 755, 251, -6.282911, -1.6829225, 6.282911, 1.6829225, 820, 254, -4.2264185, -3.4478676, 4.2264185, 3.4478676, 867, 281, -1.8227805, -3.6991723, 1.8227805, 3.6991723, 896, 316, 0.27431655, -4.114748, -0.27431655, 4.114748, 901, 350, 0, 0, 0, 0, 891, 391)
+}
+point_count = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5vti"]
+bg_color = Color(0.078431375, 0.17254902, 0.25882354, 0.9019608)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0110m"]
+bg_color = Color(0.09019608, 0.19215687, 0.2901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u01ie"]
+bg_color = Color(0.0627451, 0.13725491, 0.18039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpodf"]
+bg_color = Color(0.15686275, 0.31764707, 0.41568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p56x"]
+bg_color = Color(0.09411765, 0.23921569, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9019608, 0.7372549, 0.4117647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wogup"]
+bg_color = Color(0.15686275, 0.38431373, 0.3254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gjp0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni81g"]
+bg_color = Color(0.15686275, 0.38431373, 0.3254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8901961, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iw8kh"]
+bg_color = Color(0.25490198, 0.28627452, 0.3019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5254902, 0.5686275, 0.5803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exwjw"]
+bg_color = Color(0.25490198, 0.28627452, 0.3019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5254902, 0.5686275, 0.5803922, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CampusMap" type="Control" unique_id=1162271955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ky36")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1809457085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_3p56x")
+
+[node name="MapProgress" type="Node2D" parent="." unique_id=1921153324]
+
+[node name="BlockMPoint" type="Marker2D" parent="MapProgress" unique_id=1352403582]
+position = Vector2(280, 305)
+
+[node name="BlockTPoint" type="Marker2D" parent="MapProgress" unique_id=703363669]
+position = Vector2(930, 340)
+
+[node name="BlockHPoint" type="Marker2D" parent="MapProgress" unique_id=689359344]
+position = Vector2(371, 403)
+
+[node name="StudentCenterPoint" type="Marker2D" parent="MapProgress" unique_id=1973213532]
+position = Vector2(891, 391)
+
+[node name="PathMToT" type="Path2D" parent="MapProgress" unique_id=549313600]
+position = Vector2(-6.059388, -26.285961)
+scale = Vector2(1.0202655, 1.1002846)
+curve = SubResource("Curve2D_1gjp0")
+
+[node name="NarakFollow" type="PathFollow2D" parent="MapProgress/PathMToT" unique_id=1719422126]
+position = Vector2(299, 269)
+rotation = 0.18919903
+rotates = false
+loop = false
+
+[node name="NarakSprite" type="AnimatedSprite2D" parent="MapProgress/PathMToT/NarakFollow" unique_id=1156738444]
+rotation = -0.23212878
+scale = Vector2(0.355, 0.35)
+sprite_frames = ExtResource("3_ni81g")
+animation = &"walk"
+
+[node name="PathTToH" type="Path2D" parent="MapProgress" unique_id=1776799566]
+curve = SubResource("Curve2D_ni81g")
+
+[node name="PathHToStudentCenter" type="Path2D" parent="MapProgress" unique_id=498993370]
+curve = SubResource("Curve2D_iw8kh")
+
+[node name="MenuContent" type="Control" parent="." unique_id=741423324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="Control" parent="MenuContent" unique_id=906653678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderPanel" type="Panel" parent="MenuContent/Content" unique_id=771376645]
+layout_mode = 1
+offset_left = 350.0
+offset_top = 2.0
+offset_right = 930.0
+offset_bottom = 114.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v5vti")
+
+[node name="Campus Map" type="Label" parent="MenuContent/Content" unique_id=1307969052]
+layout_mode = 0
+offset_left = 525.0
+offset_top = 3.0
+offset_right = 752.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 38
+text = "Campus Map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuContent/Content" unique_id=1691932705]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 70.0
+offset_right = 774.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_font_sizes/font_size = 20
+text = "Choose a building to start!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="MenuContent/Content" unique_id=859686433]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 650.0
+offset_right = 219.0
+offset_bottom = 698.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0110m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u01ie")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gpodf")
+text = "← Back to Menu"
+
+[node name="BlockMButton" type="Button" parent="MenuContent/Content" unique_id=1134449123]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 230.0
+offset_right = 285.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_1gjp0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_iw8kh")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_exwjw")
+text = "Block M"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockMButton" unique_id=1746103855]
+layout_mode = 1
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("3_wogup")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockTButton" type="Button" parent="MenuContent/Content" unique_id=1328814306]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 260.0
+offset_right = 960.0
+offset_bottom = 304.0
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Block T"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockTButton" unique_id=726113191]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockHButton" type="Button" parent="MenuContent/Content" unique_id=133073209]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 600.0
+offset_right = 500.0
+offset_bottom = 644.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Block H"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/BlockHButton" unique_id=1458377999]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StudentCenterButton" type="Button" parent="MenuContent/Content" unique_id=1544296451]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 605.0
+offset_right = 960.0
+offset_bottom = 649.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8901961, 0.6392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p56x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wogup")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ni81g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_exwjw")
+text = "Student Center
+"
+
+[node name="StatusIcon" type="TextureRect" parent="MenuContent/Content/StudentCenterButton" unique_id=353700828]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -36.0
+offset_right = 102.0
+offset_bottom = -4.0
+mouse_filter = 2
+texture = ExtResource("4_1gjp0")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="MenuContent/Content/BackButton" to="." method="_on_back_button_pressed"]

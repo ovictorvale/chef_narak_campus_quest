@@ -1,0 +1,254 @@
+{
+  "grass_chunk_a": {
+    "size": [
+      147,
+      99
+    ],
+    "source_crop": [
+      29,
+      124,
+      176,
+      225
+    ]
+  },
+  "grass_chunk_b": {
+    "size": [
+      142,
+      101
+    ],
+    "source_crop": [
+      180,
+      125,
+      322,
+      226
+    ]
+  },
+  "grass_chunk_c": {
+    "size": [
+      154,
+      102
+    ],
+    "source_crop": [
+      324,
+      123,
+      478,
+      225
+    ]
+  },
+  "grass_single": {
+    "size": [
+      127,
+      102
+    ],
+    "source_crop": [
+      480,
+      124,
+      607,
+      226
+    ]
+  },
+  "grass_dirt_large": {
+    "size": [
+      141,
+      102
+    ],
+    "source_crop": [
+      29,
+      226,
+      170,
+      328
+    ]
+  },
+  "grass_dirt_middle": {
+    "size": [
+      114,
+      102
+    ],
+    "source_crop": [
+      548,
+      228,
+      662,
+      330
+    ]
+  },
+  "grass_slope_up": {
+    "size": [
+      264,
+      106
+    ],
+    "source_crop": [
+      176,
+      225,
+      440,
+      331
+    ]
+  },
+  "grass_slope_down": {
+    "size": [
+      310,
+      116
+    ],
+    "source_crop": [
+      721,
+      221,
+      1031,
+      337
+    ]
+  },
+  "stone_a": {
+    "size": [
+      149,
+      82
+    ],
+    "source_crop": [
+      25,
+      350,
+      174,
+      438
+    ]
+  },
+  "stone_b": {
+    "size": [
+      170,
+      85
+    ],
+    "source_crop": [
+      174,
+      348,
+      344,
+      439
+    ]
+  },
+  "stone_cracked": {
+    "size": [
+      168,
+      85
+    ],
+    "source_crop": [
+      720,
+      349,
+      888,
+      440
+    ]
+  },
+  "stone_column": {
+    "size": [
+      119,
+      184
+    ],
+    "source_crop": [
+      314,
+      449,
+      433,
+      633
+    ]
+  },
+  "stone_slope": {
+    "size": [
+      174,
+      95
+    ],
+    "source_crop": [
+      879,
+      453,
+      1053,
+      548
+    ]
+  },
+  "wood_ladder": {
+    "size": [
+      99,
+      223
+    ],
+    "source_crop": [
+      767,
+      445,
+      866,
+      668
+    ]
+  },
+  "platform_wood": {
+    "size": [
+      167,
+      66
+    ],
+    "source_crop": [
+      920,
+      562,
+      1113,
+      640
+    ]
+  },
+  "platform_stone": {
+    "size": [
+      152,
+      66
+    ],
+    "source_crop": [
+      1104,
+      562,
+      1256,
+      640
+    ]
+  },
+  "trees_foliage": {
+    "size": [
+      186,
+      291
+    ],
+    "source_crop": [
+      11,
+      775,
+      197,
+      1077
+    ]
+  },
+  "pink_tree": {
+    "size": [
+      226,
+      283
+    ],
+    "source_crop": [
+      170,
+      785,
+      396,
+      1075
+    ]
+  },
+  "palm_tree": {
+    "size": [
+      210,
+      270
+    ],
+    "source_crop": [
+      362,
+      790,
+      572,
+      1080
+    ]
+  },
+  "street_lamp": {
+    "size": [
+      106,
+      233
+    ],
+    "source_crop": [
+      793,
+      823,
+      899,
+      1081
+    ]
+  },
+  "bench": {
+    "size": [
+      199,
+      146
+    ],
+    "source_crop": [
+      895,
+      910,
+      1094,
+      1080
+    ]
+  }
+}
